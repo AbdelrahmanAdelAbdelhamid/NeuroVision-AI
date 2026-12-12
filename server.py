@@ -1600,6 +1600,8 @@ routes = [
 
 if OUT_DIR.exists():
     routes.append(Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"))
+if OUT_DIR.exists():
+    routes.append(Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"))
 if WEB_DIR.exists():
 
     routes.append(Mount("/web", app=StaticFiles(directory=str(WEB_DIR)), name="web"))
