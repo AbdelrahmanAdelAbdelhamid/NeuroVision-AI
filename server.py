@@ -1140,10 +1140,9 @@ async def api_patient_gallery(request: Request) -> JSONResponse:
 
     if not mask_path.exists():
 
-        ov_dir = OUT_DIR / "eval" / "overlays"
-        val_dir = OUT_DIR / "validation_125" / "figures"
-        imgs = (sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []) + (sorted(ov_dir.glob("*.png"))[:6] if ov_dir.exists() else []) + (sorted(val_dir.glob("*.png"))[:4] if val_dir.exists() else [])
-        panels = [{"title": x.stem.replace("_", " ").title(), "cat": "Demo MRI", "url": f"/outputs/{x.relative_to(OUT_DIR).as_posix()}"} for x in imgs[:8]]
+        cats = ["Axial Peak", "Enhancing", "Edema", "Anatomy", "Heatmap", "Heatmap", "Multi-Slice", "Multi-Slice", "Multi-Slice", "Multi-Slice", "Coronal", "Coronal", "Sagittal", "Sagittal", "Raw MRI", "Raw MRI"]
+        titles = ["FLAIR + AI Mask", "T1ce Active Ring", "T2 Edema Envelope", "T1 Anatomy + Mask", "AI Thermal Heatmap (FLAIR)", "AI Thermal Heatmap (T1ce)", "Inferior Slice (FLAIR)", "Superior Slice (FLAIR)", "Inferior Active Core (T1ce)", "Superior Active Core (T1ce)", "Coronal Peak View (FLAIR)", "Coronal Contrast (T1ce)", "Sagittal Peak View (T1ce)", "Sagittal Edema (T2)", "FLAIR Clean Baseline", "T1ce Clean Baseline"]
+        panels = [{"title": titles[i], "cat": cats[i], "url": f"/api/slice/{patient_id}/{i}"} for i in range(16)]
         return JSONResponse({"patient_id": patient_id, "peaks": {"x": 120, "y": 120, "z": 77}, "panels": panels})
 
     mask = _load_vol(mask_path)
@@ -1480,7 +1479,10 @@ async def api_slice(request: Request) -> Response:
 
         ov_dir = OUT_DIR / "eval" / "overlays"
         val_dir = OUT_DIR / "validation_125" / "figures"
-        cands = (sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []) or (sorted(ov_dir.glob("*.png")) if ov_dir.exists() else []) or (sorted(val_dir.glob("*.png")) if val_dir.exists() else [])
+        m = sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []
+        all_o = sorted(ov_dir.glob("*.png")) if ov_dir.exists() else []
+        all_v = sorted(val_dir.glob("*.png")) if val_dir.exists() else []
+        cands = m + [x for x in all_o + all_v if x not in m]
         if cands:
             return Response(content=cands[idx % len(cands)].read_bytes(), media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
         return JSONResponse({"error": "Patient or prediction mask not found"}, status_code=404)
