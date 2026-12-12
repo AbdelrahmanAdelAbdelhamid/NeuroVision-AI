@@ -1140,9 +1140,13 @@ async def api_patient_gallery(request: Request) -> JSONResponse:
 
     if not mask_path.exists():
 
-        cats = ["Axial Peak", "Enhancing", "Edema", "Anatomy", "Heatmap", "Heatmap", "Multi-Slice", "Multi-Slice", "Multi-Slice", "Multi-Slice", "Coronal", "Coronal", "Sagittal", "Sagittal", "Raw MRI", "Raw MRI"]
-        titles = ["FLAIR + AI Mask", "T1ce Active Ring", "T2 Edema Envelope", "T1 Anatomy + Mask", "AI Thermal Heatmap (FLAIR)", "AI Thermal Heatmap (T1ce)", "Inferior Slice (FLAIR)", "Superior Slice (FLAIR)", "Inferior Active Core (T1ce)", "Superior Active Core (T1ce)", "Coronal Peak View (FLAIR)", "Coronal Contrast (T1ce)", "Sagittal Peak View (T1ce)", "Sagittal Edema (T2)", "FLAIR Clean Baseline", "T1ce Clean Baseline"]
-        panels = [{"title": titles[i], "cat": cats[i], "url": f"/api/slice/{patient_id}/{i}"} for i in range(16)]
+        ov_dir = OUT_DIR / "eval" / "overlays"
+        val_dir = OUT_DIR / "validation_125" / "figures"
+        m = sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []
+        all_o = sorted(ov_dir.glob("*.png")) if ov_dir.exists() else []
+        all_v = sorted(val_dir.glob("*.png")) if val_dir.exists() else []
+        pool = m + [x for x in all_o + all_v if x not in m]
+        panels = [{"title": x.stem.replace("_", " ").title(), "cat": "Demo MRI", "url": f"/outputs/{x.relative_to(OUT_DIR).as_posix()}"} for x in pool[:16]]
         return JSONResponse({"patient_id": patient_id, "peaks": {"x": 120, "y": 120, "z": 77}, "panels": panels})
 
     mask = _load_vol(mask_path)
