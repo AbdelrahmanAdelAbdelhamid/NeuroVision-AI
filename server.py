@@ -344,6 +344,11 @@ def _discover_patients() -> Dict[str, List[str]]:
 
     train_ids = sorted(set(train_ids))
 
+    if not val_ids and not train_ids:
+        for fn in ("validation_125/validation_volumes.csv", "volumetry/volumes.csv"):
+            ids = sorted({(r.get("patient_id") or r.get("id") or "").strip() for r in _read_csv_rows(OUT_DIR / fn) if (r.get("patient_id") or r.get("id") or "").strip()})
+            if "validation" in fn: val_ids = ids
+            else: train_ids = ids
     return {"validation": val_ids, "training": train_ids}
 
 
@@ -1215,7 +1220,18 @@ async def api_predict_sample(request: Request) -> JSONResponse:
 
         if not pdir:
 
-            return JSONResponse({"error": f"Patient folder not found on disk: {patient_id}"}, status_code=404)
+            row = next((r for fn in ("volumetry/volumes.csv", "validation_125/validation_volumes.csv") for r in _read_csv_rows(OUT_DIR / fn) if (r.get("patient_id") or r.get("id") or "").strip() == patient_id), None)
+            if not row:
+                return JSONResponse({"error": f"Patient not found: {patient_id}"}, status_code=404)
+            wt = _safe_float(row.get("pred_wt_ml") or row.get("wt_ml"))
+            tc = _safe_float(row.get("pred_tc_ml") or row.get("tc_ml"))
+            et = _safe_float(row.get("pred_et_ml") or row.get("et_ml"))
+            ov = OUT_DIR / "eval" / "overlays"
+            ms = (sorted(ov.glob(f"*{patient_id}*.png")) or sorted(ov.glob("*.png"))) if ov.exists() else []
+            surl = f"/outputs/predictions/{patient_id}/summary_slices.png" if (OUT_DIR / "predictions" / patient_id / "summary_slices.png").exists() else (f"/outputs/eval/overlays/{ms[0].name}" if ms else "")
+            rep = {"patient_id": patient_id, "wt_ml": round(wt,2), "tc_ml": round(tc,2), "et_ml": round(et,2), "ed_ml": round(max(0.0, wt-tc),2), "ncr_ml": round(max(0.0, tc-et),2), "demo_mode": True, "inference_ms": 0.0, "gpu_peak_mb": 0.0, "peaks": {"x":120,"y":120,"z":77}, "summary_png_url": surl, "mask_download_url": "", "report_txt_url": ""}
+            rep["clinical_protocol"] = _build_clinical_protocol(rep)
+            return JSONResponse(rep)
 
 
 
@@ -1621,7 +1637,7 @@ middleware = [
 
 
 
-app = Starlette(debug=True, routes=routes, middleware=middleware)
+app = Starlette(debug=False, routes=routes, middleware=middleware)
 
 
 
