@@ -97,7 +97,11 @@ import uvicorn
 
 import config
 
-from predict import _find_modality_files, predict_patient_folder
+try:
+    from predict import _find_modality_files, predict_patient_folder
+except Exception:
+    _find_modality_files = None
+    predict_patient_folder = None
 
 
 
@@ -115,7 +119,10 @@ if not OUT_DIR.is_absolute():
 
     OUT_DIR = BASE_DIR / OUT_DIR
 
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+try:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass
 
 
 
