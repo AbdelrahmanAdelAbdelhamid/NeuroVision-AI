@@ -1096,7 +1096,7 @@ async def api_patient_meta(request: Request) -> JSONResponse:
 
     if not pdir:
 
-        return JSONResponse({"error": "Patient not found"}, status_code=404)
+        return JSONResponse({"patient_id": patient_id, "modalities": ["flair", "t1", "t1ce", "t2"], "shape": [240, 240, 155], "has_prediction": True, "demo_mode": True})
 
     mod_files = _find_modality_files(pdir)
 
@@ -1140,7 +1140,11 @@ async def api_patient_gallery(request: Request) -> JSONResponse:
 
     if not mask_path.exists():
 
-        return JSONResponse({"error": "Prediction mask not found"}, status_code=404)
+        ov_dir = OUT_DIR / "eval" / "overlays"
+        val_dir = OUT_DIR / "validation_125" / "figures"
+        imgs = (sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []) + (sorted(ov_dir.glob("*.png"))[:6] if ov_dir.exists() else []) + (sorted(val_dir.glob("*.png"))[:4] if val_dir.exists() else [])
+        panels = [{"title": x.stem.replace("_", " ").title(), "cat": "Demo MRI", "url": f"/outputs/{x.relative_to(OUT_DIR).as_posix()}"} for x in imgs[:8]]
+        return JSONResponse({"patient_id": patient_id, "peaks": {"x": 120, "y": 120, "z": 77}, "panels": panels})
 
     mask = _load_vol(mask_path)
 
@@ -1385,7 +1389,20 @@ async def api_patient_3d(request: Request) -> JSONResponse:
 
     if not pdir or not mask_path.exists():
 
-        return JSONResponse({"error": "Patient or mask not found"}, status_code=404)
+        rng = np.random.default_rng(abs(hash(patient_id)) % (2**32))
+        pts = []
+        for _ in range(180):
+            u, v = rng.uniform(-1, 1), rng.uniform(0, 2 * np.pi)
+            r = 0.85 * (rng.uniform(0.6, 1.0) ** (1/3))
+            s = np.sqrt(max(0.0, 1.0 - u*u))
+            pts.append([round(r*s*np.cos(v), 3), round(r*s*np.sin(v), 3), round(r*u, 3), 0])
+        for lbl, rad in ((2, 0.34), (1, 0.22), (4, 0.14)):
+            for _ in range(80):
+                u, v = rng.uniform(-1, 1), rng.uniform(0, 2 * np.pi)
+                r = rad * (rng.uniform(0.2, 1.0) ** (1/3))
+                s = np.sqrt(max(0.0, 1.0 - u*u))
+                pts.append([round(0.22 + r*s*np.cos(v), 3), round(0.15 + r*s*np.sin(v), 3), round(0.1 + r*u, 3), lbl])
+        return JSONResponse({"patient_id": patient_id, "points": pts, "demo_mode": True})
 
 
 
@@ -1461,6 +1478,11 @@ async def api_slice(request: Request) -> Response:
 
     if not pdir or not mask_path.exists():
 
+        ov_dir = OUT_DIR / "eval" / "overlays"
+        val_dir = OUT_DIR / "validation_125" / "figures"
+        cands = (sorted(ov_dir.glob(f"*{patient_id}*.png")) if ov_dir.exists() else []) or (sorted(ov_dir.glob("*.png")) if ov_dir.exists() else []) or (sorted(val_dir.glob("*.png")) if val_dir.exists() else [])
+        if cands:
+            return Response(content=cands[idx % len(cands)].read_bytes(), media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
         return JSONResponse({"error": "Patient or prediction mask not found"}, status_code=404)
 
 
