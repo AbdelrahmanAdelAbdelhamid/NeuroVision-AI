@@ -1595,6 +1595,15 @@ async def api_slice(request: Request) -> Response:
 
 
 
+async def serve_outputs(request: Request) -> Response:
+    rel = request.path_params["path"]
+    fp = (OUT_DIR / rel).resolve()
+    if not str(fp).startswith(str(OUT_DIR.resolve())) or not fp.is_file():
+        return Response("Not Found", status_code=404)
+    mt = "image/png" if fp.suffix.lower() == ".png" else ("text/plain" if fp.suffix.lower() == ".txt" else "application/octet-stream")
+    return Response(content=fp.read_bytes(), media_type=mt, headers={"Cache-Control": "public, max-age=3600"})
+
+
 routes = [
 
     Route("/", homepage),
@@ -1642,7 +1651,7 @@ routes = [
 
 
 if OUT_DIR.exists():
-    routes.append(Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"))
+    routes.append(Route("/outputs/{path:path}", serve_outputs))
 if OUT_DIR.exists():
     routes.append(Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"))
 if WEB_DIR.exists():
