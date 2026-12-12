@@ -70,7 +70,10 @@ import numpy as np
 
 from PIL import Image
 
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None
 
 from starlette.applications import Starlette
 
@@ -566,7 +569,7 @@ async def api_health(request: Request) -> JSONResponse:
 
     ckpt_mb = round(ckpt_path.stat().st_size / 1e6, 2) if ckpt_path.exists() else 0.0
 
-    gpu_available = torch.cuda.is_available()
+    gpu_available = (torch is not None and torch.cuda.is_available())
 
     gpu_name = torch.cuda.get_device_name(0) if gpu_available else "CPU Mode"
 
@@ -576,7 +579,7 @@ async def api_health(request: Request) -> JSONResponse:
 
     model_cfg: Dict[str, Any] = {}
 
-    if ckpt_path.exists():
+    if torch is not None and ckpt_path.exists():
 
         try:
 
@@ -618,7 +621,7 @@ async def api_system_telemetry(request: Request) -> JSONResponse:
 
     groups = _discover_patients()
 
-    gpu_avail = torch.cuda.is_available()
+    gpu_avail = (torch is not None and torch.cuda.is_available())
 
     vram_used_mb = round(torch.cuda.memory_allocated(0) / 1e6, 1) if gpu_avail else 0.0
 
@@ -1206,7 +1209,7 @@ async def api_predict_sample(request: Request) -> JSONResponse:
 
 
 
-        if torch.cuda.is_available():
+        if (torch is not None and torch.cuda.is_available()):
 
             torch.cuda.reset_peak_memory_stats()
 
@@ -1216,7 +1219,7 @@ async def api_predict_sample(request: Request) -> JSONResponse:
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
-        gpu_peak_mb = round(torch.cuda.max_memory_allocated(0) / 1e6, 1) if torch.cuda.is_available() else 0.0
+        gpu_peak_mb = round(torch.cuda.max_memory_allocated(0) / 1e6, 1) if (torch is not None and torch.cuda.is_available()) else 0.0
 
 
 
@@ -1300,7 +1303,7 @@ async def api_predict_upload(request: Request) -> JSONResponse:
 
 
 
-        if torch.cuda.is_available():
+        if (torch is not None and torch.cuda.is_available()):
 
             torch.cuda.reset_peak_memory_stats()
 
@@ -1310,7 +1313,7 @@ async def api_predict_upload(request: Request) -> JSONResponse:
 
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
 
-        gpu_peak_mb = round(torch.cuda.max_memory_allocated(0) / 1e6, 1) if torch.cuda.is_available() else 0.0
+        gpu_peak_mb = round(torch.cuda.max_memory_allocated(0) / 1e6, 1) if (torch is not None and torch.cuda.is_available()) else 0.0
 
 
 
