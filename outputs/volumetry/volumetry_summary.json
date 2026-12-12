@@ -1,0 +1,57 @@
+{
+  "split": "test",
+  "model_config": {
+    "model_name": "attention_unet",
+    "in_channels": 4,
+    "out_channels": 3,
+    "base_channels": 24,
+    "dropout": 0.1
+  },
+  "regions": {
+    "wt": {
+      "count": 55,
+      "gt_mean_ml": 105.134,
+      "pred_mean_ml": 106.424,
+      "mae_ml": 7.062,
+      "rmse_ml": 9.233,
+      "pearson_r": 0.9894,
+      "pearson_p": 3.838e-46,
+      "spearman_r": 0.9867,
+      "bland_altman_bias_ml": 1.29,
+      "bland_altman_sd_ml": 9.227,
+      "loa_lower_ml": -16.794,
+      "loa_upper_ml": 19.374
+    },
+    "tc": {
+      "count": 55,
+      "gt_mean_ml": 47.56,
+      "pred_mean_ml": 47.334,
+      "mae_ml": 7.836,
+      "rmse_ml": 14.553,
+      "pearson_r": 0.935,
+      "pearson_p": 1.618e-25,
+      "spearman_r": 0.9062,
+      "bland_altman_bias_ml": -0.226,
+      "bland_altman_sd_ml": 14.686,
+      "loa_lower_ml": -29.01,
+      "loa_upper_ml": 28.558
+    },
+    "et": {
+      "count": 55,
+      "gt_mean_ml": 20.957,
+      "pred_mean_ml": 22.084,
+      "mae_ml": 3.99,
+      "rmse_ml": 9.166,
+      "pearson_r": 0.9066,
+      "pearson_p": 1.666e-21,
+      "spearman_r": 0.9572,
+      "bland_altman_bias_ml": 1.127,
+      "bland_altman_sd_ml": 9.18,
+      "loa_lower_ml": -16.867,
+      "loa_upper_ml": 19.12
+    }
+  },
+  "volumes_csv": "/kaggle/working/outputs/volumetry/volumes.csv",
+  "correlation_plot": "/kaggle/working/outputs/volumetry/correlation_scatter.png",
+  "bland_altman_plot": "/kaggle/working/outputs/volumetry/bland_altman.png"
+}

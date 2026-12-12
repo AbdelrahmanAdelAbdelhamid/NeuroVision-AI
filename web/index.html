@@ -1,0 +1,6356 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>NeuroVision AI — Ultra Cyber-Clinical Suite & 12-Slide Visual Presentation</title>
+
+<style>
+
+  :root {
+
+    --bg: #020611;
+
+    --panel: rgba(10, 17, 34, 0.82);
+
+    --border: rgba(56, 189, 248, 0.26);
+
+    --cyan: #00f0ff;
+
+    --emerald: #00f5a0;
+
+    --purple: #a855f7;
+
+    --cobalt: #3b82f6;
+
+    --amber: #ff8a00;
+
+    --pink: #ff2e93;
+
+    --text: #f8fafc;
+
+    --muted: #94a3b8;
+
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+
+  ::-webkit-scrollbar-track { background: #030712; }
+
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--cyan), var(--purple)); border-radius: 99px; }
+
+
+
+  body {
+
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    background:
+
+      radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.12), transparent 36%),
+
+      radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 38%),
+
+      radial-gradient(circle at 55% 88%, rgba(0, 245, 160, 0.09), transparent 42%),
+
+      linear-gradient(180deg, #020611 0%, #050c1d 100%);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    overflow-x: hidden;
+
+  }
+
+  body::before {
+
+    content: "";
+
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+
+    background-image:
+
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+
+      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+
+    background-size: 38px 38px;
+
+    animation: gridDrift 22s linear infinite;
+
+  }
+
+  @keyframes gridDrift {
+
+    0% { background-position: 0 0, 0 0; }
+
+    100% { background-position: 38px 38px, 38px 38px; }
+
+  }
+
+  body::after {
+
+    content: "";
+
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+
+    background: radial-gradient(480px circle at var(--mx, -500px) var(--my, -500px), rgba(0, 240, 255, 0.14), rgba(168, 85, 247, 0.06) 42%, transparent 72%);
+
+  }
+
+
+
+  #bgNet { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; opacity: 0.85; }
+
+  #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+
+
+
+  /* Custom Cyber Reticle Cursor */
+
+  .cursor-dot, .cursor-ring {
+
+    position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+
+    transform: translate(-50%, -50%);
+
+    transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+
+  }
+
+  .cursor-dot {
+
+    width: 7px; height: 7px; border-radius: 50%;
+
+    background: var(--cyan); box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+
+  }
+
+  .cursor-ring {
+
+    width: 34px; height: 34px; border-radius: 50%;
+
+    border: 1.5px dashed rgba(0, 240, 255, 0.65);
+
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.22);
+
+    animation: spinRing 6s linear infinite;
+
+  }
+
+  .cursor-ring.hovering {
+
+    width: 50px; height: 50px;
+
+    border-style: solid; border-color: var(--emerald);
+
+    background: rgba(0, 245, 160, 0.06);
+
+  }
+
+  @keyframes spinRing { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+
+
+  /* Double Click Shockwave */
+
+  .click-ripple {
+
+    position: fixed; pointer-events: none; z-index: 65;
+
+    width: 16px; height: 16px; border-radius: 50%;
+
+    border: 2px solid var(--cyan);
+
+    box-shadow: 0 0 22px var(--cyan), inset 0 0 12px var(--purple);
+
+    transform: translate(-50%, -50%) scale(0.2);
+
+    animation: rippleOut 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  }
+
+  .click-ripple.secondary {
+
+    border-color: var(--emerald);
+
+    animation-duration: 0.95s;
+
+  }
+
+  @keyframes rippleOut {
+
+    0% { opacity: 0.98; transform: translate(-50%, -50%) scale(0.2); }
+
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(7.5); }
+
+  }
+
+
+
+  /* Sidebar */
+
+  .sidebar {
+
+    width: 288px; flex-shrink: 0;
+
+    background: rgba(4, 9, 20, 0.94);
+
+    border-right: 1px solid var(--border);
+
+    backdrop-filter: blur(24px);
+
+    padding: 18px 14px;
+
+    display: flex; flex-direction: column; gap: 11px;
+
+    position: sticky; top: 0; height: 100vh; z-index: 10;
+
+    overflow-y: auto;
+
+  }
+
+  .brand {
+
+    position: relative; overflow: hidden;
+
+    display: flex; align-items: center; gap: 12px;
+
+    padding: 14px; border-radius: 16px;
+
+    background: linear-gradient(135deg, rgba(0,240,255,0.18), rgba(168,85,247,0.16));
+
+    border: 1px solid rgba(0,240,255,0.45);
+
+    box-shadow: 0 0 34px rgba(0,240,255,0.20);
+
+  }
+
+  .brand::before {
+
+    content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+
+    background: conic-gradient(from 0deg, transparent, rgba(0,240,255,0.34), rgba(168,85,247,0.22), transparent 45%);
+
+    animation: rotateConic 4s linear infinite; pointer-events: none;
+
+  }
+
+  .brand::after {
+
+    content: ""; position: absolute; inset: 1.5px; border-radius: 14px;
+
+    background: rgba(6, 12, 26, 0.72); pointer-events: none;
+
+  }
+
+  @keyframes rotateConic { to { transform: rotate(360deg); } }
+
+  .brand-svg { width: 44px; height: 44px; flex-shrink: 0; position: relative; z-index: 1; animation: pulseGlow 2.1s ease-in-out infinite; }
+
+  @keyframes pulseGlow {
+
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(0,240,255,0.85)); transform: scale(1); }
+
+    50% { filter: drop-shadow(0 0 20px rgba(168,85,247,0.98)); transform: scale(1.09); }
+
+  }
+
+  .brand h1 { font-size: 16.5px; color: #fff; font-weight: 800; position: relative; z-index: 1; }
+
+  .brand span { font-size: 11px; color: var(--cyan); font-weight: 700; position: relative; z-index: 1; }
+
+
+
+  .nav-section-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #64748b; padding: 4px 10px 0; }
+
+  .nav-group { display: flex; flex-direction: column; gap: 4px; }
+
+  .nav-btn {
+
+    position: relative; overflow: hidden;
+
+    display: flex; align-items: center; gap: 10px;
+
+    padding: 10px 12px; border-radius: 11px;
+
+    border: 1px solid transparent; background: transparent;
+
+    color: var(--muted); font-size: 13px; font-weight: 600;
+
+    cursor: pointer; transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); text-align: left;
+
+  }
+
+  .nav-btn::before {
+
+    content: ""; position: absolute; left: 0; top: 15%; bottom: 15%; width: 3.5px;
+
+    background: linear-gradient(180deg, var(--cyan), var(--purple), var(--emerald));
+
+    transform: scaleY(0); transition: transform 0.22s ease; border-radius: 4px;
+
+  }
+
+  .nav-btn::after {
+
+    content: ""; position: absolute; top: 0; left: -100%; width: 75%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.16), transparent);
+
+    transition: left 0.48s ease; pointer-events: none;
+
+  }
+
+  .nav-btn:hover::after { left: 130%; }
+
+  .nav-btn:hover::before, .nav-btn.active::before { transform: scaleY(1); }
+
+  .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2; transition: transform 0.2s ease; }
+
+  .nav-btn:hover svg { transform: scale(1.15); color: var(--cyan); }
+
+  .nav-btn:hover { color: #fff; background: rgba(0,240,255,0.10); border-color: rgba(0,240,255,0.30); transform: translateX(6px); }
+
+  .nav-btn.active {
+
+    color: #fff;
+
+    background: linear-gradient(90deg, rgba(0,240,255,0.24), rgba(168,85,247,0.16));
+
+    border-color: rgba(0,240,255,0.58);
+
+    box-shadow: 0 0 26px rgba(0,240,255,0.20);
+
+  }
+
+  .nav-badge {
+
+    margin-left: auto; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+
+    background: rgba(0,245,160,0.18); color: var(--emerald); border: 1px solid rgba(0,245,160,0.38);
+
+  }
+
+
+
+  .gpu-badge {
+
+    position: relative; overflow: hidden;
+
+    margin-top: auto; padding: 12px; border-radius: 13px;
+
+    background: linear-gradient(145deg, rgba(0,245,160,0.10), rgba(0,240,255,0.06));
+
+    border: 1px solid rgba(0,245,160,0.34);
+
+    font-size: 11.5px; line-height: 1.55; color: var(--muted);
+
+  }
+
+  .gpu-badge::after {
+
+    content: ""; position: absolute; top: 0; left: -60%; width: 50%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0,245,160,0.14), transparent);
+
+    animation: sweep 3.6s infinite; pointer-events: none;
+
+  }
+
+  .gpu-badge strong { color: var(--emerald); display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); position: relative; display: inline-block; flex-shrink: 0; }
+
+  .live-dot::after {
+
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+
+    border: 1.5px solid var(--emerald); animation: sonar 1.4s ease-out infinite;
+
+  }
+
+  @keyframes sonar { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+
+
+
+  /* Main */
+
+  .main { flex: 1; padding: 22px 28px; position: relative; z-index: 3; max-width: 1620px; min-width: 0; }
+
+  .topbar {
+
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+
+    margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(148,163,184,0.18);
+
+  }
+
+  .topbar h2 {
+
+    font-size: 25px; font-weight: 800; letter-spacing: -0.02em;
+
+    background: linear-gradient(90deg, #fff, var(--cyan), var(--purple), var(--emerald), #fff);
+
+    background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    animation: gradShift 4.5s linear infinite;
+
+  }
+
+  @keyframes gradShift { to { background-position: 240% center; } }
+
+  .topbar p { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+  .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .pill {
+
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+
+    background: rgba(0,240,255,0.11); border: 1px solid rgba(0,240,255,0.38); color: var(--cyan);
+
+    display: inline-flex; align-items: center; gap: 8px;
+
+  }
+
+  .pill-purple { background: rgba(168,85,247,0.18); border-color: rgba(168,85,247,0.52); color: #e9d5ff; cursor: pointer; transition: all 0.2s ease; }
+
+  .pill-purple:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(168,85,247,0.45); }
+
+
+
+  .tab { display: none; animation: fadeIn 0.34s ease; }
+
+  .tab.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+
+
+  /* Animated Pipeline Stepper */
+
+  .stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
+
+  .step-pill {
+
+    position: relative; overflow: hidden;
+
+    display: flex; align-items: center; gap: 10px;
+
+    padding: 12px 14px; border-radius: 13px;
+
+    background: rgba(11, 18, 34, 0.88); border: 1px solid rgba(56, 189, 248, 0.26);
+
+    transition: transform 0.18s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+
+    transform-style: preserve-3d;
+
+  }
+
+  .step-pill::before {
+
+    content: ""; position: absolute; inset: 0;
+
+    background: radial-gradient(160px circle at var(--lx, 50%) var(--ly, 50%), rgba(0,240,255,0.18), transparent 65%);
+
+    opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+
+  }
+
+  .step-pill:hover::before { opacity: 1; }
+
+  .step-pill::after {
+
+    content: ""; position: absolute; top: 0; left: -100%; width: 65%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.16), transparent);
+
+    transition: left 0.55s ease; pointer-events: none;
+
+  }
+
+  .step-pill:hover::after { left: 130%; }
+
+  .step-pill:hover { border-color: var(--cyan); box-shadow: 0 10px 26px rgba(0,240,255,0.16); }
+
+  .step-num {
+
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
+
+    font-size: 11.5px; font-weight: 800; color: #030712;
+
+    background: linear-gradient(135deg, var(--cyan), var(--emerald));
+
+    box-shadow: 0 0 16px rgba(0,240,255,0.40);
+
+  }
+
+  .step-pill strong { display: block; font-size: 12px; color: #fff; }
+
+  .step-pill span { font-size: 10.5px; color: var(--muted); }
+
+
+
+  /* Animated Section Banner */
+
+  .sec-banner {
+
+    position: relative; overflow: hidden;
+
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+
+    padding: 15px 20px; border-radius: 16px; margin-bottom: 18px;
+
+    background: linear-gradient(120deg, rgba(13,22,44,0.92), rgba(22,16,48,0.90));
+
+    border: 1px solid rgba(0,240,255,0.34);
+
+    box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+
+  }
+
+  .sec-banner::before {
+
+    content: ""; position: absolute; inset: 0;
+
+    background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(0,240,255,0.16), transparent 55%);
+
+    opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+
+  }
+
+  .sec-banner:hover::before { opacity: 1; }
+
+  .sec-banner::after {
+
+    content: ""; position: absolute; top: 0; left: -45%; width: 45%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.14), transparent);
+
+    animation: sweep 3.6s infinite; pointer-events: none;
+
+  }
+
+  @keyframes sweep { 0% { left: -45%; } 100% { left: 125%; } }
+
+  .sec-banner-left { display: flex; align-items: center; gap: 13px; position: relative; z-index: 1; }
+
+  .sec-icon {
+
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+
+    background: rgba(0,240,255,0.16); border: 1px solid rgba(0,240,255,0.45); color: var(--cyan); flex-shrink: 0;
+
+    box-shadow: 0 0 20px rgba(0,240,255,0.24);
+
+  }
+
+  .sec-banner h3 { font-size: 16px; font-weight: 800; color: #fff; }
+
+  .sec-banner small { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+
+
+
+  /* Clinical Insight Strip */
+
+  .insight-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 18px; }
+
+  .insight-box {
+
+    position: relative; overflow: hidden;
+
+    display: flex; gap: 12px; align-items: flex-start;
+
+    padding: 14px 16px; border-radius: 14px;
+
+    background: rgba(10, 17, 34, 0.82);
+
+    border: 1px solid rgba(148, 163, 184, 0.18);
+
+    border-left: 3px solid var(--cyan);
+
+    transition: transform 0.2s ease, border-color 0.2s ease;
+
+  }
+
+  .insight-box::after {
+
+    content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.09), transparent);
+
+    transition: left 0.5s ease; pointer-events: none;
+
+  }
+
+  .insight-box:hover::after { left: 130%; }
+
+  .insight-box:hover { transform: translateY(-3px); border-color: rgba(0,240,255,0.45); }
+
+  .insight-box.emerald { border-left-color: var(--emerald); }
+
+  .insight-box.purple { border-left-color: var(--purple); }
+
+  .insight-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: rgba(0,240,255,0.12); color: var(--cyan); }
+
+  .insight-box.emerald .insight-ico { background: rgba(0,245,160,0.12); color: var(--emerald); }
+
+  .insight-box.purple .insight-ico { background: rgba(168,85,247,0.14); color: var(--purple); }
+
+  .insight-box h4 { font-size: 12.5px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+
+  .insight-box p { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
+
+
+
+  /* KPI Grid & 3D Tilt Cards */
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+
+  .kpi {
+
+    position: relative; overflow: hidden;
+
+    background: var(--panel); border: 1px solid var(--border);
+
+    border-radius: 16px; padding: 15px 17px;
+
+    backdrop-filter: blur(14px); transition: transform 0.16s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+
+    transform-style: preserve-3d;
+
+  }
+
+  .kpi::before {
+
+    content: ""; position: absolute; inset: 0;
+
+    background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 50%), rgba(0,240,255,0.20), transparent 65%);
+
+    opacity: 0; transition: opacity 0.22s ease; pointer-events: none;
+
+  }
+
+  .kpi:hover::before { opacity: 1; }
+
+  .kpi:hover { border-color: rgba(0,240,255,0.62); box-shadow: 0 16px 36px rgba(0, 240, 255, 0.18); }
+
+  .kpi::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+
+  .kpi.emerald::after { background: linear-gradient(90deg, var(--emerald), var(--cyan)); }
+
+  .kpi.purple::after { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+
+  .kpi.amber::after { background: linear-gradient(90deg, var(--amber), var(--pink)); }
+
+  .kpi-info { min-width: 0; flex: 1; position: relative; z-index: 1; }
+
+  .kpi-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+
+  .kpi-head svg { width: 15px; height: 15px; color: var(--cyan); flex-shrink: 0; }
+
+  .kpi.emerald .kpi-head svg { color: var(--emerald); }
+
+  .kpi.purple .kpi-head svg { color: var(--purple); }
+
+  .kpi.amber .kpi-head svg { color: var(--amber); }
+
+  .kpi .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+
+  .kpi .val { font-size: 25px; font-weight: 800; color: #fff; line-height: 1.1; }
+
+  .kpi .sub { font-size: 11px; color: var(--cyan); margin-top: 5px; font-weight: 600; }
+
+  .kpi.emerald .sub { color: var(--emerald); }
+
+  .kpi.purple .sub { color: #d8b4fe; }
+
+  .kpi.amber .sub { color: #fdba74; }
+
+
+
+  .gauge-wrap { position: relative; width: 58px; height: 58px; flex-shrink: 0; display: grid; place-items: center; z-index: 1; }
+
+  .gauge-wrap svg { transform: rotate(-90deg); width: 58px; height: 58px; }
+
+  .gauge-bg { fill: none; stroke: rgba(148, 163, 184, 0.14); stroke-width: 5.5; }
+
+  .gauge-fg { fill: none; stroke: var(--cyan); stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 6px rgba(0,240,255,0.5)); }
+
+  .kpi.emerald .gauge-fg { stroke: var(--emerald); filter: drop-shadow(0 0 6px rgba(0,245,160,0.5)); }
+
+  .kpi.purple .gauge-fg { stroke: var(--purple); filter: drop-shadow(0 0 6px rgba(168,85,247,0.5)); }
+
+  .kpi.amber .gauge-fg { stroke: var(--amber); filter: drop-shadow(0 0 6px rgba(255,138,0,0.5)); }
+
+  .gauge-txt { position: absolute; font-size: 10.5px; font-weight: 800; color: #fff; }
+
+
+
+  /* Cards & Grids */
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(390px, 1fr)); gap: 16px; margin-bottom: 18px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+
+  .card {
+
+    position: relative; overflow: hidden;
+
+    background: var(--panel); border: 1px solid var(--border);
+
+    border-radius: 16px; padding: 17px; backdrop-filter: blur(14px);
+
+    box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+
+    transition: border-color 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease;
+
+  }
+
+  .card::before {
+
+    content: ""; position: absolute; inset: 0;
+
+    background: radial-gradient(340px circle at var(--lx, 50%) var(--ly, 50%), rgba(0,240,255,0.13), transparent 65%);
+
+    opacity: 0; transition: opacity 0.22s ease; pointer-events: none;
+
+  }
+
+  .card::after {
+
+    content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 2px;
+
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+
+    transition: left 0.65s ease; pointer-events: none;
+
+  }
+
+  .card:hover::after { left: 130%; }
+
+  .card:hover::before { opacity: 1; }
+
+  .card:hover { border-color: rgba(0,240,255,0.48); box-shadow: 0 12px 34px rgba(0,240,255,0.12); }
+
+  .card h3 { font-size: 14.5px; font-weight: 800; color: #fff; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 1; }
+
+  .card h3 .title-l { display: inline-flex; align-items: center; gap: 8px; }
+
+  .card h3 .title-l svg { width: 16px; height: 16px; color: var(--cyan); flex-shrink: 0; }
+
+  .card h3 span.sub-tag { font-size: 11px; color: var(--cyan); font-weight: 600; }
+
+
+
+  canvas.holo {
+
+    width: 100%; height: 245px; display: block; border-radius: 12px;
+
+    background: radial-gradient(circle at center, rgba(0,240,255,0.09), rgba(3,7,18,0.92));
+
+    border: 1px solid rgba(56,189,248,0.20);
+
+  }
+
+  canvas.chart-box { width: 100%; height: 245px; display: block; }
+
+  canvas.arch-box {
+
+    width: 100%; height: 195px; display: block; border-radius: 12px;
+
+    background: radial-gradient(circle at center, rgba(168,85,247,0.09), rgba(3,7,18,0.94));
+
+    border: 1px solid rgba(168,85,247,0.26);
+
+  }
+
+
+
+  /* Comparison Bars */
+
+  .cmp-row { margin-bottom: 11px; }
+
+  .cmp-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; color: #e2e8f0; font-weight: 600; }
+
+  .cmp-delta { color: var(--emerald); font-weight: 800; }
+
+  .cmp-track { height: 10px; border-radius: 99px; background: rgba(148,163,184,0.12); overflow: hidden; position: relative; }
+
+  .cmp-base { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(148,163,184,0.45); border-radius: 99px; }
+
+  .cmp-new { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, var(--cyan), var(--emerald)); border-radius: 99px; transition: width 1s ease; }
+
+
+
+  /* 3D Flip Cards */
+
+  .flip-card { perspective: 1000px; height: 152px; }
+
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; cursor: pointer; }
+
+  .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 15px; padding: 15px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+
+  .flip-front { background: linear-gradient(145deg, rgba(14,22,42,0.92), rgba(10,16,30,0.88)); }
+
+  .flip-front h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+
+  .flip-front span { font-size: 11.5px; color: var(--muted); }
+
+  .flip-back { transform: rotateY(180deg); background: linear-gradient(145deg, rgba(0,240,255,0.18), rgba(168,85,247,0.20)); border-color: rgba(0,240,255,0.55); font-size: 12px; line-height: 1.55; color: #f1f5f9; }
+
+
+
+  .slicer-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 12px 16px; border-radius: 14px; margin-bottom: 16px; background: rgba(15,23,42,0.88); border: 1px solid rgba(168,85,247,0.28); }
+
+  .slicer-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+
+
+  select, input[type="text"], input[type="file"] { background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(148,163,184,0.28); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; outline: none; }
+
+  select:focus, input[type="text"]:focus { border-color: var(--cyan); }
+
+  .btn {
+
+    position: relative; overflow: hidden;
+
+    padding: 9px 16px; border-radius: 10px; border: none; cursor: pointer;
+
+    font-weight: 700; font-size: 12.5px; color: #030712;
+
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+
+    box-shadow: 0 4px 18px rgba(0,240,255,0.32); transition: transform 0.16s ease, box-shadow 0.16s ease;
+
+    display: inline-flex; align-items: center; gap: 7px;
+
+  }
+
+  .btn::after {
+
+    content: ""; position: absolute; top: 0; left: -100%; width: 65%; height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent);
+
+    transition: left 0.45s ease; pointer-events: none;
+
+  }
+
+  .btn:hover::after { left: 130%; }
+
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 26px rgba(0,240,255,0.52); }
+
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-emerald { background: linear-gradient(135deg, var(--emerald), #10b981); }
+
+  .btn-purple { background: linear-gradient(135deg, #c084fc, #a855f7); color: #fff; }
+
+  .btn-dark { background: rgba(15, 23, 42, 0.92); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.28); box-shadow: none; }
+
+  .btn-dark:hover { border-color: var(--cyan); color: #fff; }
+
+
+
+  .table-wrap { max-height: 360px; overflow: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,0.14); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.10); }
+
+  th { position: sticky; top: 0; background: #0f172a; color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; z-index: 2; }
+
+  tr:hover td { background: rgba(0,240,255,0.06); }
+
+
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+
+  .img-card {
+
+    position: relative; overflow: hidden;
+
+    background: rgba(10,16,30,0.84); border: 1px solid var(--border);
+
+    border-radius: 13px; cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease;
+
+  }
+
+  .img-card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--cyan); box-shadow: 0 14px 28px rgba(0,240,255,0.18); }
+
+  .img-card img { width: 100%; display: block; }
+
+  .img-card .cap { padding: 9px 12px; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+
+
+  .upload-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+
+  .file-box { background: rgba(15,23,42,0.72); border: 1px dashed rgba(56,189,248,0.34); border-radius: 12px; padding: 10px; }
+
+  .file-box label { display: block; font-size: 11px; font-weight: 700; color: var(--cyan); margin-bottom: 6px; }
+
+  .file-box input { width: 100%; font-size: 11px; padding: 4px; }
+
+  .viewer-wrap { display: grid; grid-template-columns: 400px 1fr; gap: 18px; margin-bottom: 18px; }
+
+  @media (max-width: 1060px) { .viewer-wrap { grid-template-columns: 1fr; } }
+
+  .slice-frame { width: 100%; aspect-ratio: 1; background: #020617; border-radius: 14px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+  .slice-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+  .controls-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+
+  input[type="range"] { flex: 1; accent-color: var(--cyan); }
+
+  .bar-row { margin-bottom: 10px; }
+
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+
+  .bar-track { height: 9px; border-radius: 99px; background: rgba(148,163,184,0.14); overflow: hidden; }
+
+  .bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+
+
+
+  /* 12-Slide Visual Presentation Studio */
+
+  .pres-shell {
+
+    position: relative; overflow: hidden;
+
+    background: linear-gradient(155deg, rgba(8, 14, 30, 0.97), rgba(16, 20, 46, 0.97));
+
+    border: 1px solid rgba(0, 240, 255, 0.38);
+
+    border-radius: 20px; padding: 22px;
+
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.58);
+
+  }
+
+  .pres-shell::before {
+
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+
+    background: linear-gradient(90deg, var(--cyan), var(--purple), var(--emerald), var(--amber));
+
+  }
+
+  .pres-shell:fullscreen { padding: 32px 46px; overflow-y: auto; border-radius: 0; }
+
+  .pres-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+
+  .pres-progress { height: 4px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); margin-bottom: 18px; overflow: hidden; }
+
+  .pres-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--emerald)); transition: width 0.35s ease; }
+
+  .slide-stage { min-height: 460px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; animation: fadeIn 0.3s ease; }
+
+  .slide-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); padding: 5px 12px; border-radius: 99px; background: rgba(0, 240, 255, 0.10); border: 1px solid rgba(0, 240, 255, 0.28); width: fit-content; }
+
+  .slide-title { font-size: 27px; font-weight: 800; color: #fff; line-height: 1.22; margin-top: 8px; }
+
+  .slide-sub { font-size: 14px; color: #cbd5e1; margin-top: 6px; line-height: 1.55; max-width: 980px; }
+
+  .slide-split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+
+  @media (max-width: 980px) { .slide-split { grid-template-columns: 1fr; } }
+
+  .slide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; margin-top: 6px; }
+
+  .slide-box {
+
+    position: relative; overflow: hidden;
+
+    background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(56, 189, 248, 0.26);
+
+    border-radius: 14px; padding: 14px; transition: transform 0.2s ease, border-color 0.2s ease;
+
+  }
+
+  .slide-box:hover { transform: translateY(-2px); border-color: var(--cyan); }
+
+  .slide-box h5 { font-size: 13px; font-weight: 800; color: var(--cyan); margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+
+  .slide-box h5 svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  .slide-box p { font-size: 12.5px; color: #e2e8f0; line-height: 1.55; }
+
+  .slide-media { background: rgba(5, 10, 22, 0.90); border: 1px solid rgba(0, 240, 255, 0.28); border-radius: 14px; padding: 12px; }
+
+  .slide-imgs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+  .slide-media img { width: 100%; border-radius: 10px; cursor: pointer; display: block; max-height: 230px; object-fit: contain; background: #020617; border: 1px solid rgba(56,189,248,0.18); transition: transform 0.2s ease; }
+
+  .slide-media img:hover { transform: scale(1.03); border-color: var(--cyan); }
+
+  .slide-media small { display: block; margin-top: 8px; font-size: 11px; color: var(--muted); text-align: center; }
+
+  .speaker-notes { margin-top: 10px; padding: 12px 15px; border-radius: 12px; background: rgba(0, 245, 160, 0.08); border: 1px solid rgba(0, 245, 160, 0.26); font-size: 12px; color: #cbd5e1; line-height: 1.55; }
+
+  .speaker-notes strong { color: var(--emerald); }
+
+  .slide-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .slide-dot { width: 27px; height: 27px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: rgba(15,23,42,0.85); color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
+
+  .slide-dot.active { background: var(--cyan); color: #030712; border-color: var(--cyan); }
+
+
+
+  .lightbox { position: fixed; inset: 0; background: rgba(2,6,23,0.92); z-index: 999; display: none; align-items: center; justify-content: center; padding: 24px; }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 14px; border: 1px solid var(--cyan); }
+
+
+
+/* === v5.0 HYPER-VISUAL AURORA, MARQUEE, FLOATING HOLOGRAMS & LIGHTBOX === */
+
+#auroraOrb {
+
+  position: fixed;
+
+  width: 520px;
+
+  height: 520px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(circle, rgba(0,245,255,0.16) 0%, rgba(168,85,247,0.12) 38%, rgba(244,63,94,0.06) 65%, transparent 75%);
+
+  filter: blur(28px);
+
+  transition: width 0.25s ease, height 0.25s ease;
+
+  mix-blend-mode: screen;
+
+}
+
+#ambientImages {
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+}
+
+.ambient-float-img {
+
+  position: absolute;
+
+  width: 170px;
+
+  height: 115px;
+
+  object-fit: cover;
+
+  border-radius: 14px;
+
+  opacity: 0.11;
+
+  border: 1px solid rgba(0,245,255,0.28);
+
+  box-shadow: 0 0 32px rgba(168,85,247,0.22);
+
+  filter: saturate(1.35) contrast(1.1);
+
+  animation: floatDrift 18s ease-in-out infinite alternate;
+
+  will-change: transform;
+
+}
+
+@keyframes floatDrift {
+
+  0% { transform: translate3d(0, 0, 0) rotate(-3deg) scale(1); }
+
+  50% { transform: translate3d(18px, -22px, 0) rotate(2deg) scale(1.05); }
+
+  100% { transform: translate3d(-14px, 16px, 0) rotate(-1deg) scale(0.98); }
+
+}
+
+.marquee-wrap {
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(0,245,255,0.22);
+
+  background: linear-gradient(135deg, rgba(10,18,38,0.88), rgba(22,12,42,0.88));
+
+  padding: 14px 0;
+
+  margin-bottom: 18px;
+
+  box-shadow: 0 10px 34px rgba(0,0,0,0.45), inset 0 0 28px rgba(0,245,255,0.06);
+
+}
+
+.marquee-wrap::before, .marquee-wrap::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  bottom: 0;
+
+  width: 70px;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+}
+
+.marquee-wrap::before { left: 0; background: linear-gradient(90deg, rgba(6,11,24,0.95), transparent); }
+
+.marquee-wrap::after { right: 0; background: linear-gradient(270deg, rgba(6,11,24,0.95), transparent); }
+
+.marquee-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 18px 10px 18px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  text-transform: uppercase;
+
+  color: #00f5ff;
+
+}
+
+.marquee-track {
+
+  display: flex;
+
+  gap: 14px;
+
+  width: max-content;
+
+  animation: marqueeScroll 42s linear infinite;
+
+}
+
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes marqueeScroll {
+
+  0% { transform: translateX(0); }
+
+  100% { transform: translateX(-50%); }
+
+}
+
+.marquee-item {
+
+  position: relative;
+
+  width: 215px;
+
+  height: 132px;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(168,85,247,0.35);
+
+  background: #070d1f;
+
+  cursor: pointer;
+
+  flex-shrink: 0;
+
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.3s, box-shadow 0.3s;
+
+}
+
+.marquee-item:hover {
+
+  transform: translateY(-6px) scale(1.06);
+
+  border-color: #00f5ff;
+
+  box-shadow: 0 0 24px rgba(0,245,255,0.45), 0 0 40px rgba(168,85,247,0.3);
+
+  z-index: 4;
+
+}
+
+.marquee-item img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+
+}
+
+.marquee-item:hover img { transform: scale(1.1); }
+
+.marquee-cap {
+
+  position: absolute;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  padding: 6px 9px;
+
+  font-size: 10.5px;
+
+  font-weight: 600;
+
+  color: #f8fafc;
+
+  background: linear-gradient(180deg, transparent, rgba(4,8,20,0.94));
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+}
+
+.marquee-cat {
+
+  position: absolute;
+
+  top: 7px;
+
+  left: 7px;
+
+  font-size: 9.5px;
+
+  font-weight: 700;
+
+  padding: 2px 7px;
+
+  border-radius: 999px;
+
+  background: rgba(0,245,255,0.18);
+
+  border: 1px solid rgba(0,245,255,0.45);
+
+  color: #7df9ff;
+
+  backdrop-filter: blur(6px);
+
+}
+
+.card::after, .kpi::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: -1px;
+
+  border-radius: inherit;
+
+  padding: 1px;
+
+  background: linear-gradient(125deg, rgba(0,245,255,0.0), rgba(0,245,255,0.45), rgba(168,85,247,0.55), rgba(244,63,94,0.45), rgba(0,245,255,0.0));
+
+  background-size: 250% 250%;
+
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask-composite: exclude;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.35s ease;
+
+  animation: prismFlow 4s linear infinite;
+
+}
+
+.card:hover::after, .kpi:hover::after { opacity: 1; }
+
+@keyframes prismFlow {
+
+  0% { background-position: 0% 50%; }
+
+  50% { background-position: 100% 50%; }
+
+  100% { background-position: 0% 50%; }
+
+}
+
+.img-card img, .pres-gallery img, .slice-frame img { cursor: zoom-in; }
+
+#imgLightbox {
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(3,7,18,0.92);
+
+  backdrop-filter: blur(14px);
+
+  z-index: 9999;
+
+  display: none;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-direction: column;
+
+  padding: 24px;
+
+  animation: fadeInLB 0.2s ease;
+
+}
+
+#imgLightbox.open { display: flex; }
+
+@keyframes fadeInLB { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+#imgLightbox img {
+
+  max-width: 92vw;
+
+  max-height: 80vh;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(0,245,255,0.45);
+
+  box-shadow: 0 0 50px rgba(0,245,255,0.28), 0 0 80px rgba(168,85,247,0.25);
+
+}
+
+#lbCaption { margin-top: 12px; color: #e2e8f0; font-size: 14px; font-weight: 600; }
+
+#lbClose {
+
+  position: absolute;
+
+  top: 20px;
+
+  right: 26px;
+
+  background: rgba(244,63,94,0.2);
+
+  border: 1px solid rgba(244,63,94,0.6);
+
+  color: #fff;
+
+  border-radius: 999px;
+
+  padding: 8px 16px;
+
+  cursor: pointer;
+
+  font-weight: 700;
+
+}
+
+.telemetry-mini {
+
+  margin-top: 10px;
+
+  padding-top: 8px;
+
+  border-top: 1px dashed rgba(0,245,255,0.25);
+
+  font-size: 11px;
+
+  color: #94a3b8;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+}
+
+.telemetry-mini b { color: #00f5ff; }
+
+
+
+
+
+/* === v6.0 CLINICAL PATHOLOGY, TREATMENT CARDS & 8-PANEL RADIOLOGY GALLERY === */
+
+.proto-banner {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding: 16px 20px;
+
+  border-radius: 16px;
+
+  margin-bottom: 16px;
+
+  background: linear-gradient(135deg, rgba(14,22,48,0.92), rgba(30,14,52,0.92));
+
+  border: 1px solid rgba(0,245,255,0.28);
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+
+}
+
+.proto-badge {
+
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+
+}
+
+.proto-badge.rose { background: rgba(244,63,94,0.22); border: 1px solid #f43f5e; color: #fda4af; }
+
+.proto-badge.amber { background: rgba(245,158,11,0.22); border: 1px solid #f59e0b; color: #fcd34d; }
+
+.proto-badge.cyan { background: rgba(0,245,255,0.18); border: 1px solid #00f5ff; color: #7df9ff; }
+
+.proto-badge.emerald { background: rgba(16,185,129,0.22); border: 1px solid #10b981; color: #6ee7b7; }
+
+.tx-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 18px;
+
+}
+
+.tx-card {
+
+  position: relative;
+
+  padding: 16px 18px;
+
+  border-radius: 16px;
+
+  background: linear-gradient(155deg, rgba(12,20,42,0.94), rgba(20,12,38,0.94));
+
+  border: 1px solid rgba(148,163,184,0.22);
+
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  overflow: hidden;
+
+}
+
+.tx-card:hover {
+
+  transform: translateY(-4px);
+
+  border-color: rgba(0,245,255,0.55);
+
+  box-shadow: 0 12px 28px rgba(0,245,255,0.15);
+
+}
+
+.tx-head {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+}
+
+.tx-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 13.5px;
+
+  font-weight: 800;
+
+  color: #f8fafc;
+
+}
+
+.tx-card p {
+
+  font-size: 12.5px;
+
+  line-height: 1.55;
+
+  color: #cbd5e1;
+
+  margin: 0;
+
+}
+
+.patient-gallery-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+
+  gap: 14px;
+
+}
+
+.patient-gallery-grid .img-card img {
+
+  height: 180px;
+
+  object-fit: cover;
+
+}
+
+
+
+
+
+/* === v7.0 ULTIMATE HYPER-DYNAMIC RADAR, PATIENT FILMSTRIP & CYBER HUD === */
+
+.cyber-hud-pill {
+
+  position: fixed;
+
+  right: 18px;
+
+  bottom: 16px;
+
+  z-index: 900;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 8px 15px;
+
+  border-radius: 999px;
+
+  background: rgba(6, 12, 28, 0.88);
+
+  border: 1px solid rgba(0, 245, 255, 0.45);
+
+  box-shadow: 0 0 24px rgba(0, 245, 255, 0.25), 0 0 40px rgba(168, 85, 247, 0.2);
+
+  backdrop-filter: blur(12px);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  color: #e2e8f0;
+
+  pointer-events: none;
+
+  animation: hudPulse 3s ease-in-out infinite;
+
+}
+
+@keyframes hudPulse {
+
+  0%, 100% { box-shadow: 0 0 18px rgba(0,245,255,0.22), 0 0 30px rgba(168,85,247,0.16); }
+
+  50% { box-shadow: 0 0 28px rgba(0,245,255,0.48), 0 0 46px rgba(168,85,247,0.34); }
+
+}
+
+.patient-marquee {
+
+  margin-top: 18px;
+
+  border-color: rgba(168, 85, 247, 0.35);
+
+}
+
+.patient-gallery-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+
+  gap: 14px;
+
+}
+
+.patient-gallery-grid .img-card {
+
+  position: relative;
+
+  transition: transform 0.32s cubic-bezier(.2,.8,.2,1), box-shadow 0.32s ease, border-color 0.32s ease;
+
+}
+
+.patient-gallery-grid .img-card:hover {
+
+  transform: translateY(-6px) scale(1.04);
+
+  box-shadow: 0 12px 30px rgba(0,245,255,0.28);
+
+  border-color: #00f5ff;
+
+  z-index: 5;
+
+}
+
+.scan-cat-badge {
+
+  position: absolute;
+
+  top: 8px;
+
+  left: 8px;
+
+  padding: 2px 8px;
+
+  border-radius: 999px;
+
+  font-size: 9.5px;
+
+  font-weight: 800;
+
+  background: rgba(5, 11, 26, 0.82);
+
+  border: 1px solid rgba(0, 245, 255, 0.5);
+
+  color: #7df9ff;
+
+  backdrop-filter: blur(6px);
+
+  z-index: 2;
+
+}
+
+
+
+
+
+/* === v7.1 BULLETPROOF RESPONSIVE (MOBILE, TABLET, DESKTOP) === */
+
+html, body {
+
+  max-width: 100vw;
+
+  overflow-x: hidden;
+
+}
+
+*, *::before, *::after {
+
+  box-sizing: border-box;
+
+}
+
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+
+.kpi-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+
+.stepper { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); }
+
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+img, canvas, svg { max-width: 100%; }
+
+
+
+.mobile-topbar {
+
+  display: none;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 950;
+
+  width: 100%;
+
+  padding: 10px 14px;
+
+  background: rgba(5, 10, 24, 0.94);
+
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(0, 245, 255, 0.28);
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+}
+
+.mobile-brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  font-weight: 800;
+
+  font-size: 15px;
+
+  color: #fff;
+
+}
+
+.mobile-menu-btn {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 8px 13px;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(0, 245, 255, 0.45);
+
+  background: rgba(0, 245, 255, 0.14);
+
+  color: #7df9ff;
+
+  font-weight: 700;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+}
+
+.mobile-backdrop {
+
+  display: none;
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(2, 6, 16, 0.72);
+
+  backdrop-filter: blur(5px);
+
+  z-index: 980;
+
+}
+
+.mobile-backdrop.open { display: block; }
+
+
+
+.mobile-bottom-nav {
+
+  display: none;
+
+  position: fixed;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  z-index: 940;
+
+  background: rgba(5, 10, 24, 0.96);
+
+  border-top: 1px solid rgba(0, 245, 255, 0.3);
+
+  backdrop-filter: blur(18px);
+
+  padding: 6px 4px;
+
+  justify-content: space-around;
+
+  align-items: center;
+
+}
+
+.mob-tab-btn {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 3px;
+
+  background: transparent;
+
+  border: none;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  padding: 5px 8px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+}
+
+.mob-tab-btn.active {
+
+  color: #00f5ff;
+
+  background: rgba(0, 245, 255, 0.12);
+
+}
+
+.mob-tab-btn svg {
+
+  width: 18px;
+
+  height: 18px;
+
+  stroke: currentColor;
+
+  fill: none;
+
+  stroke-width: 2;
+
+}
+
+
+
+@media (hover: none), (pointer: coarse) {
+
+  .cursor-dot, .cursor-ring, #auroraOrb { display: none !important; }
+
+  body { cursor: auto !important; }
+
+}
+
+
+
+@media (max-width: 960px) {
+
+  body { flex-direction: column; }
+
+  .mobile-topbar { display: flex; }
+
+  .sidebar {
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 280px;
+
+    max-width: 84vw;
+
+    height: 100vh;
+
+    z-index: 990;
+
+    transform: translateX(-105%);
+
+    transition: transform 0.28s cubic-bezier(.2,.8,.2,1);
+
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.65);
+
+  }
+
+  .sidebar.mobile-open { transform: translateX(0); }
+
+  .main {
+
+    width: 100%;
+
+    padding: 14px 14px 76px 14px;
+
+  }
+
+  .topbar {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+  }
+
+  .topbar h2 { font-size: 18px; line-height: 1.3; }
+
+  .sec-banner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+
+  .viewer-wrap { grid-template-columns: 1fr; }
+
+  .upload-grid { grid-template-columns: 1fr 1fr; }
+
+  .slide-split { grid-template-columns: 1fr; }
+
+  .pres-toolbar { gap: 8px; }
+
+}
+
+
+
+@media (max-width: 640px) {
+
+  .mobile-bottom-nav { display: flex; }
+
+  .cyber-hud-pill { display: none; }
+
+  .main { padding: 12px 10px 78px 10px; }
+
+  .card { padding: 14px 12px; border-radius: 14px; }
+
+  .kpi { padding: 14px 12px; }
+
+  .kpi .val { font-size: 22px; }
+
+  .upload-grid { grid-template-columns: 1fr; }
+
+  .patient-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .patient-gallery-grid .img-card img { height: 130px; }
+
+  .marquee-item { width: 165px; height: 108px; }
+
+  .tx-grid { grid-template-columns: 1fr; }
+
+  .ambient-float-img { width: 110px; height: 75px; opacity: 0.08; }
+
+  .slide-stage { padding: 16px 12px; }
+
+  .slide-title { font-size: 19px; }
+
+  .controls-row { flex-wrap: wrap; gap: 8px; }
+
+  .slice-frame img { max-height: 300px; object-fit: contain; }
+
+}
+
+
+
+
+
+/* === v8.0 FLUID MULTI-SCREEN RESPONSIVE + MULTI-SECTION VIBRANT VISUALS === */
+
+.sec-banner {
+
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 245, 255, 0.28);
+
+  background: linear-gradient(135deg, rgba(10, 18, 42, 0.92), rgba(26, 12, 48, 0.90), rgba(8, 28, 44, 0.92));
+
+  background-size: 200% 200%;
+
+  animation: bannerShift 9s ease infinite;
+
+}
+
+@keyframes bannerShift {
+
+  0%, 100% { background-position: 0% 50%; }
+
+  50% { background-position: 100% 50%; }
+
+}
+
+.sec-banner::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -100%;
+
+  width: 60%;
+
+  height: 2px;
+
+  background: linear-gradient(90deg, transparent, #00f5ff, #a855f7, #f43f5e, transparent);
+
+  animation: bannerBeam 4.5s linear infinite;
+
+}
+
+@keyframes bannerBeam {
+
+  0% { left: -60%; }
+
+  100% { left: 120%; }
+
+}
+
+.sec-icon {
+
+  background: linear-gradient(135deg, rgba(0,245,255,0.22), rgba(168,85,247,0.26));
+
+  border: 1px solid rgba(0,245,255,0.45);
+
+  box-shadow: 0 0 18px rgba(0,245,255,0.25);
+
+}
+
+.metric-pill {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 3px 9px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+}
+
+.mp-emerald { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+
+.mp-cyan { background: rgba(0,245,255,0.16); color: #7df9ff; border: 1px solid rgba(0,245,255,0.45); }
+
+.mp-amber { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+
+.mp-rose { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.45); }
+
+.mp-purple { background: rgba(168,85,247,0.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45); }
+
+.mini-tbl-bar {
+
+  width: 58px;
+
+  height: 4px;
+
+  border-radius: 999px;
+
+  background: rgba(148,163,184,0.18);
+
+  margin-top: 3px;
+
+  overflow: hidden;
+
+}
+
+.mini-tbl-bar > span { display: block; height: 100%; border-radius: 999px; }
+
+
+
+.topbar h2 { font-size: clamp(16px, 2.2vw, 23px); }
+
+.sec-banner h3 { font-size: clamp(14px, 1.8vw, 18px); }
+
+.kpi .val { font-size: clamp(20px, 2.4vw, 29px); }
+
+canvas.holo, canvas.chart-box { height: clamp(185px, 28vw, 250px) !important; }
+
+canvas.arch-box { height: clamp(170px, 24vw, 220px) !important; }
+
+.mobile-bottom-nav { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+
+
+
+@media (max-width: 1280px) {
+
+  .sidebar { width: 248px; padding: 14px 10px; }
+
+  .main { padding: 18px 20px; }
+
+  .viewer-wrap { grid-template-columns: 350px 1fr; gap: 14px; }
+
+}
+
+
+
+@media (max-width: 1024px) {
+
+  .grid-2 { grid-template-columns: 1fr; }
+
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+
+  .slicer-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+
+  .slicer-item { width: 100%; justify-content: space-between; }
+
+  .slicer-item select { flex: 1; max-width: 65%; }
+
+}
+
+
+
+@media (max-width: 768px) {
+
+  .main { padding: 12px 12px 82px 12px; }
+
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+  .insight-strip { grid-template-columns: 1fr; }
+
+  .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .topbar-right { width: 100%; justify-content: space-between; }
+
+  .pill, .btn { font-size: 12px; padding: 8px 12px; }
+
+  .pres-toolbar { flex-direction: column; align-items: stretch; }
+
+  .slide-dots { justify-content: center; flex-wrap: wrap; }
+
+  table th, table td { padding: 8px 7px; font-size: 11.5px; white-space: nowrap; }
+
+}
+
+
+
+@media (max-width: 520px) {
+
+  .main { padding: 10px 8px 80px 8px; }
+
+  .card { padding: 12px 10px; }
+
+  .kpi-grid { grid-template-columns: 1fr; }
+
+  .stepper { grid-template-columns: 1fr; }
+
+  #patient-select { min-width: 0 !important; width: 100% !important; }
+
+  .btn, .pill { width: 100%; justify-content: center; text-align: center; }
+
+  .pres-toolbar .btn { width: auto; flex: 1; }
+
+  .marquee-header { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10.5px; }
+
+  .proto-banner { flex-direction: column; align-items: flex-start; }
+
+  .tx-head { flex-direction: column; align-items: flex-start; }
+
+}
+
+
+
+@media (max-width: 380px) {
+
+  .patient-gallery-grid { grid-template-columns: 1fr; }
+
+  .mob-tab-btn { font-size: 9px; padding: 4px 4px; }
+
+  .mobile-brand span { font-size: 13.5px; }
+
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div id="auroraOrb"></div>
+
+<div id="ambientImages"></div>
+
+<div id="imgLightbox" onclick="if(event.target===this) closeLightbox()">
+
+  <button id="lbClose" onclick="closeLightbox()">ESC / Close ✕</button>
+
+  <img id="lbImg" src="" alt="Preview" />
+
+  <div id="lbCaption"></div>
+
+</div>
+
+<canvas id="bgNet"></canvas>
+
+<canvas id="fxCanvas"></canvas>
+
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="cursor-ring" id="cursorRing"></div>
+
+
+
+<div class="mobile-backdrop" id="mobileBackdrop" onclick="toggleMobileMenu(false)"></div>
+
+<header class="mobile-topbar">
+
+  <div class="mobile-brand">
+
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+
+      <circle cx="32" cy="32" r="28" stroke="#00F0FF" stroke-width="3" stroke-dasharray="6 4"/>
+
+      <circle cx="38" cy="32" r="7" fill="#A855F7"/>
+
+    </svg>
+
+    <span>NeuroVision AI</span>
+
+  </div>
+
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+
+    Menu
+
+  </button>
+
+</header>
+
+<aside class="sidebar">
+
+  <div class="brand">
+
+    <svg class="brand-svg" viewBox="0 0 64 64" fill="none">
+
+      <circle cx="32" cy="32" r="28" stroke="url(#bGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+      <path d="M31 15C22 15 17 21 17 29C12 31 11 38 14 43C12 49 17 55 24 55C26 58 29 59 31 58Z" stroke="#00F0FF" stroke-width="2.2" fill="rgba(0,240,255,0.16)"/>
+
+      <path d="M33 15C42 15 47 21 47 29C52 31 53 38 50 43C52 49 47 55 40 55C38 58 35 59 33 58Z" stroke="#A855F7" stroke-width="2.2" fill="rgba(168,85,247,0.16)"/>
+
+      <circle cx="40" cy="33" r="4.5" fill="#FF8A00"/>
+
+      <defs><linearGradient id="bGrad" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
+
+    </svg>
+
+    <div>
+
+      <h1>NeuroVision AI</h1>
+
+      <span>DEPI Ultra Suite v8.0</span>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="nav-section-lbl">Clinical Command</div>
+
+  <nav class="nav-group">
+
+    <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview', this)">
+
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+
+      Command Center
+
+    </button>
+
+    <button class="nav-btn" data-tab="powerbi" onclick="switchTab('powerbi', this)">
+
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
+
+      Power BI Studio
+
+    </button>
+
+    <button class="nav-btn" data-tab="live" onclick="switchTab('live', this)">
+
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+
+      Live 3D AI Diagnosis
+
+    </button>
+
+    <button class="nav-btn" data-tab="presentation" onclick="switchTab('presentation', this)">
+
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+
+      Presentation Deck
+
+      <span class="nav-badge">12 Slides</span>
+
+    </button>
+
+  </nav>
+
+
+
+  <div class="nav-section-lbl">Validation & Analytics</div>
+
+  <nav class="nav-group">
+
+    <button class="nav-btn" data-tab="eval" onclick="switchTab('eval', this)">
+
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+
+      3D Eval & Overlays
+
+    </button>
+
+    <button class="nav-btn" data-tab="volumetry" onclick="switchTab('volumetry', this)">
+
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+
+      3D Volumetry
+
+    </button>
+
+    <button class="nav-btn" data-tab="survival" onclick="switchTab('survival', this)">
+
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.65-9 9-9 9z"/></svg>
+
+      Survival ML
+
+    </button>
+
+    <button class="nav-btn" data-tab="eda" onclick="switchTab('eda', this)">
+
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+
+      EDA & Radiomics
+
+    </button>
+
+    <button class="nav-btn" data-tab="val125" onclick="switchTab('val125', this)">
+
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+
+      125 Validation Cohort
+
+    </button>
+
+  </nav>
+
+
+
+  <div class="gpu-badge" id="gpu-badge">
+
+    <strong><span class="live-dot"></span> <span id="gpu-name-txt">RTX 2050 Inference Node</span></strong>
+
+    3D Attention U-Net (<span id="model-params-txt">3.30M</span>)<br/>
+
+    96³ Patches · InstanceNorm3d · EMA<br/>
+
+    RegionDiceBCE · 4-View TTA · 369+125 MRI
+
+    <div class="telemetry-mini" id="telemetry-mini"><span>Cache: <b>0</b> hits · Figs: <b>--</b></span><span>Uptime: <b>0s</b></span></div>
+
+  </div>
+
+</aside>
+
+
+
+<main class="main">
+
+  <div class="topbar">
+
+    <div>
+
+      <h2>NeuroVision AI — Cyber-Clinical Command & Presentation Suite</h2>
+
+      <p>Interactive 3D Brain Tumor Segmentation, Volumetric Quantification, Neural Telemetry & Executive Defense</p>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <button class="pill pill-purple" onclick="switchTab('presentation', document.querySelector('[data-tab=presentation]'))">
+
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+
+        Open 12-Slide Presentation
+
+      </button>
+
+      <div class="pill"><span class="live-dot"></span><span id="top-status">Loading real metrics...</span></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- TAB 1: COMMAND CENTER -->
+
+  <section id="tab-overview" class="tab active">
+
+    <div class="kpi-grid" id="overview-kpis"></div>
+
+    <div class="marquee-wrap" id="visualMarquee">
+
+      <div class="marquee-header">
+
+        <span>⚡ Live Multi-Modal Visual Stream — Click Any Figure to Inspect</span>
+
+        <span style="color:#a855f7;">Auto-Scrolling · Hover to Pause</span>
+
+      </div>
+
+      <div class="marquee-track" id="marqueeTrack"></div>
+
+    </div>
+
+
+
+    <div class="stepper">
+
+      <div class="step-pill"><div class="step-num">01</div><div><strong>4-Modality NIfTI</strong><span>FLAIR · T1 · T1ce · T2</span></div></div>
+
+      <div class="step-pill"><div class="step-num">02</div><div><strong>Brain BBox & Norm</strong><span>0.5-99.5% Clip + Z-Score</span></div></div>
+
+      <div class="step-pill"><div class="step-num">03</div><div><strong>3D Attention U-Net</strong><span>3.30M · InstanceNorm3d</span></div></div>
+
+      <div class="step-pill"><div class="step-num">04</div><div><strong>4-View TTA + Post</strong><span>Connected-Component Clean</span></div></div>
+
+      <div class="step-pill"><div class="step-num">05</div><div><strong>3D Volumetry & ML</strong><span>mL + Bland-Altman + RF</span></div></div>
+
+    </div>
+
+
+
+    <div class="insight-strip">
+
+      <div class="insight-box">
+
+        <div class="insight-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+
+        <div>
+
+          <h4>Clinical Whole-Tumor Boundary (WT 90.29%)</h4>
+
+          <p>Captures edema + core + active tumor (labels 1, 2, 4) for radiotherapy margin planning with 7.45 mm HD95 boundary accuracy.</p>
+
+        </div>
+
+      </div>
+
+      <div class="insight-box emerald">
+
+        <div class="insight-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+
+        <div>
+
+          <h4>Surgical Core & Active Ring (TC 81.70% / ET 75.63%)</h4>
+
+          <p>ET-aware foreground sampling + RegionDiceBCE boosted Enhancing Tumor Dice by +5.48% and cut ET HD95 by 68.1% (13.58 → 4.33 mm).</p>
+
+        </div>
+
+      </div>
+
+      <div class="insight-box purple">
+
+        <div class="insight-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+
+        <div>
+
+          <h4>Volumetric Agreement (Pearson r = 0.9894)</h4>
+
+          <p>Near-perfect 3D tumor volume correlation across 55 held-out test patients with 7.06 mL MAE and +1.29 mL Bland-Altman bias.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="grid-3">
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/></svg>3D Interactive Brain Hologram</span><span class="sub-tag">Drag to Rotate</span></h3>
+
+        <canvas id="brainCanvas" class="holo"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M6 22v-6l-2-4 4-2h8l4 2-2 4v6"/></svg>Full-Body Neural Telemetry</span><span class="sub-tag">Cranial & Spinal Scan</span></h3>
+
+        <canvas id="bodyCanvas" class="holo"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Axial MRI Laser Scanner</span><span class="sub-tag">WT / TC / ET Pulse</span></h3>
+
+        <canvas id="scanCanvas" class="holo"></canvas>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="grid-2">
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>Live 3D Attention U-Net Dataflow</span><span class="sub-tag">3.30M Params · InstanceNorm3d</span></h3>
+
+        <canvas id="archCanvas" class="arch-box"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><line x1="7" y1="7" x2="10" y2="11"/><line x1="7" y1="17" x2="10" y2="13"/><line x1="14" y1="11" x2="17" y2="7"/><line x1="14" y1="13" x2="17" y2="17"/></svg>Live Neural Synapse Firing Network</span><span class="sub-tag">Deep Feature Propagation</span></h3>
+
+        <canvas id="nnCanvas" class="arch-box"></canvas>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="grid-2">
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Baseline (60ep) vs Upgraded SOTA (100ep)</span><span class="sub-tag">55 Held-Out Test Cases</span></h3>
+
+        <div id="upgrade-comparison"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>Live Neural Telemetry Waveform</span><span class="sub-tag">Real-Time MRI Signal Stream</span></h3>
+
+        <canvas id="eegCanvas" style="width:100%; height:175px; display:block;"></canvas>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="grid-4">
+
+      <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h4 style="color:var(--cyan);">FLAIR Sequence</h4><span>Channel 0 · Hover to Flip</span></div><div class="flip-back">Fluid-Attenuated Inversion Recovery suppresses CSF to clearly delineate <b>Whole Tumor & Peritumoral Edema (WT)</b>.</div></div></div>
+
+      <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h4 style="color:var(--emerald);">T1-Weighted</h4><span>Channel 1 · Hover to Flip</span></div><div class="flip-back">Provides high-resolution anatomical baseline structure, cortical boundaries, and ventricular landmarks for 3D spatial localization.</div></div></div>
+
+      <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h4 style="color:var(--amber);">T1ce (Gadolinium)</h4><span>Channel 2 · Hover to Flip</span></div><div class="flip-back">Contrast agent illuminates blood-brain barrier disruption, isolating <b>Enhancing Tumor (ET)</b> and necrotic <b>Tumor Core (TC)</b>.</div></div></div>
+
+      <div class="flip-card"><div class="flip-inner"><div class="flip-front"><h4 style="color:var(--purple);">T2-Weighted</h4><span>Channel 3 · Hover to Flip</span></div><div class="flip-back">Enhances fluid-rich tissue and cystic cavities, reinforcing edema boundaries across all 3 orthogonal planes.</div></div></div>
+
+    </div>
+
+
+
+    <div class="grid-2">
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 2 5-6"/></svg><span id="train-chart-title">100-Epoch Validation Dice Curves</span></span><span class="sub-tag">WT / TC / ET / Mean</span></h3>
+
+        <canvas id="trainChart" class="chart-box"></canvas>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Loss Convergence Curve</span><span class="sub-tag">Train vs Val RegionDiceBCE</span></h3>
+
+        <canvas id="lossChart" class="chart-box"></canvas>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 2: POWER BI STUDIO -->
+
+  <section id="tab-powerbi" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+
+        <div><h3>Power BI Interactive Analytics Studio</h3><small>Dynamic Slicers, Histograms, Donut Splits, Grouped Bars & Outlier Scatter Plots on Real BraTS Metrics</small></div>
+
+      </div>
+
+      <span class="pill" id="pbi-count-pill">55 Test Cases</span>
+
+    </div>
+
+
+
+    <div class="slicer-bar">
+
+      <div class="slicer-item"><span>Grade Slicer:</span><select id="pbi-grade" onchange="renderPowerBI()"><option value="ALL">All Grades (HGG + LGG)</option><option value="HGG">HGG Only</option><option value="LGG">LGG Only</option></select></div>
+
+      <div class="slicer-item"><span>Volume Tier:</span><select id="pbi-vol-tier" onchange="renderPowerBI()"><option value="ALL">All Tumor Sizes</option><option value="SMALL">Small (< 50 mL)</option><option value="MED">Medium (50 – 120 mL)</option><option value="LARGE">Large (> 120 mL)</option></select></div>
+
+      <div class="slicer-item"><span>Histogram Metric:</span><select id="pbi-hist-metric" onchange="renderPowerBI()"><option value="dice_wt">Whole Tumor Dice</option><option value="dice_tc">Tumor Core Dice</option><option value="dice_et">Enhancing Tumor Dice</option></select></div>
+
+    </div>
+
+
+
+    <div class="kpi-grid" id="pbi-kpis"></div>
+
+
+
+    <div class="grid-2">
+
+      <div class="card"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="4" height="10"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="2" width="4" height="18"/></svg>Dice Score Distribution Histogram</span><span class="sub-tag">Interactive Bins</span></h3><canvas id="pbiDiceHist" class="chart-box"></canvas></div>
+
+      <div class="card"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Cohort Tumor Volume Histogram (369 Cases)</span><span class="sub-tag">WT mL</span></h3><canvas id="pbiVolHist" class="chart-box"></canvas></div>
+
+    </div>
+
+
+
+    <div class="grid-3">
+
+      <div class="card"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l8.66 5"/></svg>Grade Split Donut</span><span class="sub-tag">HGG vs LGG</span></h3><canvas id="pbiDonut" class="chart-box"></canvas></div>
+
+      <div class="card"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="8" width="4" height="9"/><rect x="14" y="5" width="4" height="12"/></svg>HGG vs LGG Mean Dice</span><span class="sub-tag">WT / TC / ET</span></h3><canvas id="pbiGradeBar" class="chart-box"></canvas></div>
+
+      <div class="card"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="15" r="2"/><circle cx="13" cy="9" r="2"/><circle cx="18" cy="12" r="2"/></svg>HD95 (mm) vs WT Dice Scatter</span><span class="sub-tag">Outlier Detection</span></h3><canvas id="pbiScatter" class="chart-box"></canvas></div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 3: LIVE 3D AI DIAGNOSIS -->
+
+  <section id="tab-live" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+
+        <div><h3>Live 3D MRI AI Diagnosis Workstation</h3><small>Local RTX 2050 GPU Inference · Real 3D Tumor Point Cloud · Cached 155-Slice Cine-Loop Scrubber</small></div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="grid-2">
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>Option A: Select Patient from BraTS Dataset</span><span class="sub-tag" id="patient-count-tag">Loading...</span></h3>
+
+        <input type="text" id="patient-search" placeholder="Search patient ID (e.g. 005, Validation_012)..." oninput="filterPatientSelect()" style="width:100%; margin-bottom:10px;" />
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+
+          <select id="patient-select" style="flex:1; min-width:210px;"></select>
+
+          <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;"><input type="checkbox" id="sample-tta" checked /> 4-View TTA</label>
+
+          <button class="btn" id="btn-run-sample" onclick="runSamplePrediction()">Run 3D AI Diagnosis</button>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Option B: Upload New Patient NIfTI (.nii / .nii.gz)</span><span class="sub-tag">4 Modalities</span></h3>
+
+        <input type="text" id="custom-pid" placeholder="Patient ID (e.g. Patient_01)" style="width:100%; margin-bottom:8px;" />
+
+        <div class="upload-grid">
+
+          <div class="file-box"><label>FLAIR</label><input type="file" id="up-flair" accept=".nii,.nii.gz" /></div>
+
+          <div class="file-box"><label>T1</label><input type="file" id="up-t1" accept=".nii,.nii.gz" /></div>
+
+          <div class="file-box"><label>T1ce</label><input type="file" id="up-t1ce" accept=".nii,.nii.gz" /></div>
+
+          <div class="file-box"><label>T2</label><input type="file" id="up-t2" accept=".nii,.nii.gz" /></div>
+
+        </div>
+
+        <button class="btn" id="btn-run-upload" onclick="runUploadPrediction()">Upload & Segment 3D Brain</button>
+
+      </div>
+
+    </div>
+
+
+
+    <div id="live-status" style="margin-bottom:14px; font-size:13.5px; color:var(--cyan);"></div>
+
+
+
+    <div id="live-results" style="display:none;">
+
+      <div class="viewer-wrap">
+
+        <div class="card">
+
+          <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Interactive 155-Slice Scrubber</span><span class="sub-tag" id="slice-label">Slice z=77</span></h3>
+
+          <div class="slice-frame"><img id="slice-img" alt="MRI Slice" /></div>
+
+          <div class="controls-row"><input type="range" id="slice-slider" min="0" max="154" value="77" oninput="updateSlice()" /></div>
+
+          <div class="controls-row">
+
+            <select id="slice-mod" onchange="updateSlice()"><option value="flair">FLAIR</option><option value="t1ce">T1ce</option><option value="t2">T2</option><option value="t1">T1</option></select>
+
+            <select id="slice-plane" onchange="updateSlice()"><option value="axial">Axial</option><option value="coronal">Coronal</option><option value="sagittal">Sagittal</option></select>
+
+            <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px;"><input type="checkbox" id="slice-mask" checked onchange="updateSlice()" /> AI Mask</label>
+
+            <label style="font-size:12px; color:var(--amber); display:flex; align-items:center; gap:5px;"><input type="checkbox" id="slice-heatmap" onchange="updateSlice()" /> Heatmap</label>
+
+            <button class="btn btn-emerald" id="btn-cine" onclick="toggleCine()">Play Cine-Loop</button>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+          <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Real Patient 3D Tumor Point Cloud</span><span class="sub-tag">Live pred_mask.nii.gz</span></h3>
+
+          <canvas id="patient3dCanvas" class="holo" style="height:260px;"></canvas>
+
+          <div style="margin-top:14px;" id="live-vol-bars"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;" id="live-downloads"></div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="grid-3">
+
+        <div class="card"><h3>Sub-Region Volume Donut <span class="sub-tag">mL Breakdown</span></h3><canvas id="liveDonut" class="chart-box"></canvas></div>
+
+        <div class="card"><h3>Live Tumor Risk Radar <span class="sub-tag">5-Axis Biomarker Sweep</span></h3><canvas id="patientRadarCanvas" class="holo" style="height:240px;"></canvas></div>
+
+        <div class="card"><h3>Multi-Panel AI Summary Figure <span class="sub-tag" id="live-time-badge"></span></h3><img id="live-summary-png" style="width:100%; border-radius:10px; cursor:pointer;" onclick="openLightbox(this.src)" /></div>
+
+      </div>
+
+
+
+      <div class="marquee-wrap patient-marquee" id="patientMarqueeWrap" style="display:none;">
+
+        <div class="marquee-header">
+
+          <span>🔬 Live Moving Patient MRI Filmstrip — 16 Multi-Slice & Multi-Plane Views</span>
+
+          <span style="color:#00f5ff;">Hover to Pause · Click Any Scan to Zoom</span>
+
+        </div>
+
+        <div class="marquee-track" id="patientMarqueeTrack"></div>
+
+      </div>
+
+
+
+      <div class="card" style="margin-top:18px;">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Clinical Pathology & Treatment Protocol Support</span><span class="sub-tag" id="live-telemetry-tag">AI Decision Support</span></h3>
+
+        <div id="clinical-protocol-box"></div>
+
+      </div>
+
+
+
+      <div class="card" style="margin-top:18px;">
+
+        <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>16-Panel Multi-Modality, Multi-Slice & Heatmap Radiology Gallery</span><span class="sub-tag">Click Any Scan to Zoom</span></h3>
+
+        <div class="patient-gallery-grid" id="patient-gallery-grid"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 4: 12-SLIDE VISUAL PRESENTATION DECK -->
+
+  <section id="tab-presentation" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+
+        <div><h3>Executive Graduation Defense Presentation (12 Visual Slides)</h3><small>Multi-Image Overlays, Volumetry Plots, Animated Canvases, Icons & Speaker Notes (Use ← / →)</small></div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="pres-shell" id="pres-shell">
+
+      <div class="pres-toolbar">
+
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+
+          <button class="btn btn-dark" onclick="prevSlide()">← Prev</button>
+
+          <button class="btn" onclick="nextSlide()">Next →</button>
+
+          <button class="btn btn-purple" id="btn-autoplay" onclick="toggleAutoPlay()">Auto-Play</button>
+
+          <span style="font-size:12.5px; color:var(--cyan); font-weight:700; margin-left:4px;" id="slide-counter">Slide 1 / 12</span>
+
+        </div>
+
+        <div class="slide-dots" id="slide-dots"></div>
+
+        <button class="btn btn-emerald" onclick="togglePresFullscreen()">Fullscreen</button>
+
+      </div>
+
+      <div class="pres-progress"><div class="pres-progress-fill" id="pres-progress-fill" style="width:8%;"></div></div>
+
+      <div class="slide-stage" id="slide-stage"></div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 5: EVALUATION -->
+
+  <section id="tab-eval" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+
+        <div><h3>3D Test Evaluation & Overlay Gallery (55 Patients)</h3><small>Dice Overlap & 95th-Percentile Hausdorff Distance (HD95 mm) with Ground Truth vs AI Overlays</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="kpi-grid" id="eval-kpis"></div>
+
+    <div class="card" style="margin-bottom:18px;">
+
+      <h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>55 Held-Out Test Patients Metrics</span><span class="sub-tag">Filter & Inspect</span></h3>
+
+      <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+
+        <input type="text" id="eval-search" placeholder="Search Patient ID..." oninput="renderEvalTable()" />
+
+        <select id="eval-grade" onchange="renderEvalTable()"><option value="ALL">All Grades</option><option value="HGG">HGG Only</option><option value="LGG">LGG Only</option></select>
+
+      </div>
+
+      <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>Grade</th><th>WT Dice</th><th>TC Dice</th><th>ET Dice</th><th>WT HD95</th><th>TC HD95</th><th>ET HD95</th></tr></thead><tbody id="eval-tbody"></tbody></table></div>
+
+    </div>
+
+    <div class="card"><h3>Best / Median / Worst Overlays <span class="sub-tag">Click to zoom</span></h3><div class="gallery" id="eval-gallery"></div></div>
+
+  </section>
+
+
+
+  <!-- TAB 6: VOLUMETRY -->
+
+  <section id="tab-volumetry" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+
+        <div><h3>3D Tumor Volumetry & Bland-Altman Agreement</h3><small id="vol-banner-sub">Predicted vs Ground Truth Volume (mL) · Pearson r = 0.9894</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="kpi-grid" id="vol-kpis"></div>
+
+    <div class="card" style="margin-bottom:18px;"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Live Volumetric Correlation & Error Pulse</span><span class="sub-tag">Pearson r = 0.9894</span></h3><canvas id="volLiveCanvas" class="chart-box"></canvas></div>
+
+    <div class="gallery" id="vol-gallery" style="margin-bottom:18px;"></div>
+
+    <div class="card">
+
+      <h3>Predicted vs Ground Truth Volumes (55 Test Cases)</h3>
+
+      <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>GT WT</th><th>Pred WT</th><th>Err WT</th><th>GT TC</th><th>Pred TC</th><th>GT ET</th><th>Pred ET</th></tr></thead><tbody id="vol-tbody"></tbody></table></div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 7: SURVIVAL ML -->
+
+  <section id="tab-survival" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.65-9 9-9 9z"/></svg></div>
+
+        <div><h3>Clinical Survival ML (235 Patients · 5-Fold CV)</h3><small>3-Class Risk Stratification (Short / Mid / Long) & Survival Days Regression from 63 Radiomic Features</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="kpi-grid" id="surv-kpis"></div>
+
+    <div class="card" style="margin-bottom:18px;"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 7h5v5h5v5h4"/></svg>Animated Kaplan-Meier Risk Stratification Curves</span><span class="sub-tag">Long / Mid / Short Survival</span></h3><canvas id="survLiveCanvas" class="chart-box"></canvas></div>
+
+    <div class="grid-2">
+
+      <div class="card"><h3>5-Fold CV Survival Analysis</h3><img id="surv-plot" style="width:100%; border-radius:10px; cursor:pointer;" onclick="openLightbox(this.src)" /></div>
+
+      <div class="card"><h3>Top Predictive Radiomic & Clinical Features</h3><div id="surv-features"></div></div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- TAB 8: EDA -->
+
+  <section id="tab-eda" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+
+        <div><h3>Phase 1 Exploratory Data Analysis (369 Patients)</h3><small>Intensity Distributions, Spatial Tumor Atlas & 63 Radiomic Morphometry Features</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="gallery" id="eda-gallery"></div>
+
+  </section>
+
+
+
+  <!-- TAB 9: VALIDATION 125 -->
+
+  <section id="tab-val125" class="tab">
+
+    <div class="sec-banner">
+
+      <div class="sec-banner-left">
+
+        <div class="sec-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+
+        <div><h3>125 Unlabeled Validation Cohort</h3><small>End-to-End Volume Predictions & Sample Overlay Figures on Unseen BraTS 2020 Validation MRI</small></div>
+
+      </div>
+
+    </div>
+
+    <div class="kpi-grid" id="val125-kpis"></div>
+
+    <div class="card" style="margin-bottom:18px;"><h3><span class="title-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>125-Case Unlabeled Volumetric Spectrum</span><span class="sub-tag">WT / TC / ET Live Wave</span></h3><canvas id="val125LiveCanvas" class="chart-box"></canvas></div>
+
+    <div class="card" style="margin-bottom:18px;">
+
+      <h3>125 Unlabeled Validation Cohort Predictions</h3>
+
+      <input type="text" id="val125-search" placeholder="Search Validation ID..." oninput="renderVal125Table()" style="margin-bottom:12px;" />
+
+      <div class="table-wrap"><table><thead><tr><th>Patient ID</th><th>WT (mL)</th><th>TC (mL)</th><th>ET (mL)</th><th>ED (mL)</th><th>NCR (mL)</th><th>ET/WT</th><th>Time (s)</th></tr></thead><tbody id="val125-tbody"></tbody></table></div>
+
+    </div>
+
+    <div class="card"><h3>Sample Validation Predictions</h3><div class="gallery" id="val125-gallery"></div></div>
+
+  </section>
+
+</main>
+
+
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+
+  <img id="lightbox-img" alt="Zoomed view" />
+
+</div>
+
+
+
+<script>
+
+let STORE = { overview: {}, train: [], eval: {}, vol: {}, surv: {}, val125: {}, eda: {}, comparison: {}, health: {}, assets: {} };
+
+let CURRENT_PATIENT_ID = null;
+
+let CINE_TIMER = null;
+
+let AUTOPLAY_TIMER = null;
+
+let PATIENT_3D_PTS = [];
+
+let CURRENT_SLIDE = 0;
+
+let MOUSE = { x: -999, y: -999 };
+
+let RING_POS = { x: -999, y: -999 };
+
+let SPARKS = [];
+
+
+
+const KPI_ICONS = {
+
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+
+  cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+
+  activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+
+  cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>',
+
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+
+};
+
+
+
+async function fetchJsonSafe(url, fallback = {}) {
+
+  try {
+
+    const r = await fetch(url);
+
+    const txt = await r.text();
+
+    try { return JSON.parse(txt); } catch (e) { return fallback; }
+
+  } catch (e) {
+
+    return fallback;
+
+  }
+
+}
+
+
+
+(function initMouseFX() {
+
+  const fx = document.getElementById('fxCanvas');
+
+  const ctx = fx.getContext('2d');
+
+  const dot = document.getElementById('cursorDot');
+
+  const ring = document.getElementById('cursorRing');
+
+
+
+  function resize() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+
+  resize();
+
+  window.addEventListener('resize', resize);
+
+
+
+  window.addEventListener('mousemove', e => {
+
+    MOUSE.x = e.clientX;
+
+    MOUSE.y = e.clientY;
+
+    dot.style.left = e.clientX + 'px';
+
+    dot.style.top = e.clientY + 'px';
+
+
+
+    document.body.style.setProperty('--mx', e.clientX + 'px');
+
+    document.body.style.setProperty('--my', e.clientY + 'px');
+
+
+
+    const interactive = e.target.closest('button, a, select, .img-card, .slide-dot, .flip-card');
+
+    if (interactive) ring.classList.add('hovering'); else ring.classList.remove('hovering');
+
+
+
+    const card = e.target.closest('.card, .kpi, .sec-banner, .step-pill');
+
+    if (card) {
+
+      const rect = card.getBoundingClientRect();
+
+      const lx = e.clientX - rect.left;
+
+      const ly = e.clientY - rect.top;
+
+      card.style.setProperty('--lx', lx + 'px');
+
+      card.style.setProperty('--ly', ly + 'px');
+
+      if (card.classList.contains('kpi') || card.classList.contains('step-pill')) {
+
+        const rx = ((ly / rect.height) - 0.5) * -7;
+
+        const ry = ((lx / rect.width) - 0.5) * 7;
+
+        card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+
+      }
+
+    }
+
+
+
+    if (Math.random() < 0.55) {
+
+      SPARKS.push({
+
+        x: e.clientX, y: e.clientY,
+
+        vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.6,
+
+        life: 1.0, r: 1.6 + Math.random() * 2.2,
+
+        col: Math.random() > 0.5 ? '#00F0FF' : (Math.random() > 0.5 ? '#A855F7' : '#00F5A0')
+
+      });
+
+    }
+
+  });
+
+
+
+  document.addEventListener('mouseout', e => {
+
+    const card = e.target.closest('.kpi, .step-pill');
+
+    if (card) card.style.transform = '';
+
+  });
+
+
+
+  window.addEventListener('click', e => {
+
+    const r1 = document.createElement('div');
+
+    r1.className = 'click-ripple';
+
+    r1.style.left = e.clientX + 'px'; r1.style.top = e.clientY + 'px';
+
+    document.body.appendChild(r1);
+
+    setTimeout(() => r1.remove(), 750);
+
+
+
+    const r2 = document.createElement('div');
+
+    r2.className = 'click-ripple secondary';
+
+    r2.style.left = e.clientX + 'px'; r2.style.top = e.clientY + 'px';
+
+    document.body.appendChild(r2);
+
+    setTimeout(() => r2.remove(), 960);
+
+
+
+    for (let i = 0; i < 20; i++) {
+
+      const a = (Math.PI * 2 * i) / 20;
+
+      const sp = 1.8 + Math.random() * 3.2;
+
+      SPARKS.push({
+
+        x: e.clientX, y: e.clientY,
+
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+
+        life: 1.0, r: 2.2 + Math.random() * 2.4,
+
+        col: i % 3 === 0 ? '#00F0FF' : (i % 3 === 1 ? '#00F5A0' : '#FF8A00')
+
+      });
+
+    }
+
+  });
+
+
+
+  function loopFX() {
+
+    RING_POS.x += (MOUSE.x - RING_POS.x) * 0.18;
+
+    RING_POS.y += (MOUSE.y - RING_POS.y) * 0.18;
+
+    ring.style.left = RING_POS.x + 'px';
+
+    ring.style.top = RING_POS.y + 'px';
+
+
+
+    ctx.clearRect(0, 0, fx.width, fx.height);
+
+    for (let i = SPARKS.length - 1; i >= 0; i--) {
+
+      const s = SPARKS[i];
+
+      s.x += s.vx; s.y += s.vy; s.life -= 0.030;
+
+      if (s.life <= 0) { SPARKS.splice(i, 1); continue; }
+
+      ctx.globalAlpha = s.life;
+
+      ctx.fillStyle = s.col;
+
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2); ctx.fill();
+
+    }
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(loopFX);
+
+  }
+
+  loopFX();
+
+})();
+
+
+
+(function initBgNet() {
+
+  const c = document.getElementById('bgNet');
+
+  const ctx = c.getContext('2d');
+
+  let pts = [];
+
+  function resize() {
+
+    c.width = window.innerWidth; c.height = window.innerHeight;
+
+    pts = Array.from({ length: 74 }, () => ({
+
+      x: Math.random() * c.width, y: Math.random() * c.height,
+
+      vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55,
+
+      r: 1.5 + Math.random() * 2.2
+
+    }));
+
+  }
+
+  resize();
+
+  window.addEventListener('resize', resize);
+
+  function loop() {
+
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    for (let i = 0; i < pts.length; i++) {
+
+      const a = pts[i];
+
+      const dxm = a.x - MOUSE.x, dym = a.y - MOUSE.y;
+
+      const dm = Math.hypot(dxm, dym);
+
+      if (dm < 120 && dm > 1) {
+
+        a.x += (dxm / dm) * 0.85;
+
+        a.y += (dym / dm) * 0.85;
+
+      }
+
+      a.x += a.vx; a.y += a.vy;
+
+      if (a.x < 0 || a.x > c.width) a.vx *= -1;
+
+      if (a.y < 0 || a.y > c.height) a.vy *= -1;
+
+
+
+      if (dm < 190) {
+
+        ctx.strokeStyle = `rgba(0, 245, 160, ${(1 - dm / 190) * 0.52})`;
+
+        ctx.lineWidth = 1.3;
+
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(MOUSE.x, MOUSE.y); ctx.stroke();
+
+      }
+
+
+
+      ctx.fillStyle = dm < 190 ? 'rgba(0, 245, 160, 0.90)' : 'rgba(0, 240, 255, 0.55)';
+
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+
+      for (let j = i + 1; j < pts.length; j++) {
+
+        const b = pts[j];
+
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+
+        if (dist < 145) {
+
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.20})`;
+
+          ctx.lineWidth = 1;
+
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+
+        }
+
+      }
+
+    }
+
+    requestAnimationFrame(loop);
+
+  }
+
+  loop();
+
+})();
+
+
+
+function switchTab(id, btn) {
+
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+  const target = document.getElementById('tab-' + id);
+
+  if (target) target.classList.add('active');
+
+  if (btn) btn.classList.add('active');
+
+  window.dispatchEvent(new Event('resize'));
+
+  if (id === 'powerbi') setTimeout(renderPowerBI, 50);
+
+  if (id === 'presentation') renderSlide();
+
+}
+
+
+
+function openLightbox(src) {
+
+  document.getElementById('lightbox-img').src = src;
+
+  document.getElementById('lightbox').classList.add('open');
+
+}
+
+
+
+function makeKpi(label, val, sub, cls = '', pct = null, iconKey = 'target') {
+
+  let gaugeHtml = '';
+
+  if (pct !== null && !isNaN(pct)) {
+
+    const clamped = Math.max(0, Math.min(100, pct));
+
+    const r = 23;
+
+    const circ = 2 * Math.PI * r;
+
+    const offset = circ * (1 - clamped / 100);
+
+    gaugeHtml = `
+
+      <div class="gauge-wrap">
+
+        <svg viewBox="0 0 58 58">
+
+          <circle class="gauge-bg" cx="29" cy="29" r="${r}"></circle>
+
+          <circle class="gauge-fg" cx="29" cy="29" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+
+        </svg>
+
+        <div class="gauge-txt">${Math.round(clamped)}%</div>
+
+      </div>`;
+
+  }
+
+  return `
+
+    <div class="kpi ${cls}">
+
+      <div class="kpi-info">
+
+        <div class="kpi-head">${KPI_ICONS[iconKey] || KPI_ICONS.target}<div class="lbl">${label}</div></div>
+
+        <div class="val">${val}</div>
+
+        <div class="sub">${sub}</div>
+
+      </div>
+
+      ${gaugeHtml}
+
+    </div>`;
+
+}
+
+
+
+function startBrainHolo(canvasId) {
+
+  const c = document.getElementById(canvasId);
+
+  if (!c) return;
+
+  const ctx = c.getContext('2d');
+
+  let ang = 0, tilt = 0.25, dragging = false, lx = 0, ly = 0;
+
+  const pts = [];
+
+  for (let i = 0; i < 190; i++) {
+
+    const t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+
+    pts.push({ x: Math.sin(p) * Math.cos(t) * 0.85, y: Math.cos(p) * 0.78, z: Math.sin(p) * Math.sin(t), type: 'brain' });
+
+  }
+
+  for (let i = 0; i < 60; i++) {
+
+    const r = Math.random() * 0.25, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+
+    pts.push({ x: 0.22 + r * Math.sin(p) * Math.cos(t), y: -0.08 + r * Math.cos(p), z: 0.1 + r * Math.sin(p) * Math.sin(t), type: i % 3 === 0 ? 'et' : (i % 2 === 0 ? 'tc' : 'wt') });
+
+  }
+
+  c.addEventListener('mousedown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+
+  window.addEventListener('mouseup', () => dragging = false);
+
+  window.addEventListener('mousemove', e => { if (!dragging) return; ang += (e.clientX - lx) * 0.01; tilt += (e.clientY - ly) * 0.01; lx = e.clientX; ly = e.clientY; });
+
+  function draw() {
+
+    if (!document.body.contains(c)) return;
+
+    c.width = c.clientWidth || 320; c.height = c.clientHeight || 240;
+
+    const w = c.width, h = c.height, sc = Math.min(w, h) * 0.34, t = Date.now() * 0.002;
+
+    ctx.clearRect(0, 0, w, h);
+
+
+
+    ctx.save();
+
+    ctx.translate(w / 2, h / 2);
+
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.26)';
+
+    ctx.lineWidth = 1.2;
+
+    ctx.setLineDash([6, 5]);
+
+    ctx.beginPath(); ctx.ellipse(0, 0, sc * 1.18, sc * 0.42, t * 0.25, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.28)';
+
+    ctx.beginPath(); ctx.ellipse(0, 0, sc * 1.10, sc * 0.38, -t * 0.22, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.restore();
+
+
+
+    if (!dragging) ang += 0.012;
+
+    const ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(tilt), st = Math.sin(tilt);
+
+    const proj = pts.map(p => {
+
+      const x1 = p.x * ca - p.z * sa, z1 = p.x * sa + p.z * ca;
+
+      const y2 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct;
+
+      const per = 2.4 / (2.4 - z2);
+
+      return { sx: w / 2 + x1 * sc * per, sy: h / 2 + y2 * sc * per, z: z2, type: p.type, per };
+
+    }).sort((a, b) => a.z - b.z);
+
+    for (const p of proj) {
+
+      const pulse = 1 + 0.22 * Math.sin(t * 2.5);
+
+      ctx.fillStyle = p.type === 'et' ? '#FF8A00' : p.type === 'tc' ? '#FF2E93' : p.type === 'wt' ? '#00F5A0' : 'rgba(0,240,255,0.44)';
+
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, (p.type === 'brain' ? 2.1 : 3.2 * pulse) * p.per, 0, Math.PI * 2); ctx.fill();
+
+    }
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+}
+
+startBrainHolo('brainCanvas');
+
+
+
+(function initBodyCanvas() {
+
+  const c = document.getElementById('bodyCanvas');
+
+  const ctx = c.getContext('2d');
+
+  function draw() {
+
+    c.width = c.clientWidth; c.height = c.clientHeight;
+
+    const w = c.width, h = c.height, cx = w / 2, t = Date.now() * 0.0025;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(0,240,255,0.48)'; ctx.lineWidth = 2;
+
+    ctx.beginPath(); ctx.arc(cx, 52, 24, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.fillStyle = 'rgba(168,85,247,0.34)'; ctx.beginPath(); ctx.ellipse(cx, 50, 16, 14, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = `rgba(255,138,0,${0.6 + 0.4 * Math.sin(t * 2)})`;
+
+    ctx.beginPath(); ctx.arc(cx + 7, 48, 5 + Math.sin(t * 2), 0, Math.PI * 2); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(0,240,255,0.45)';
+
+    ctx.beginPath();
+
+    ctx.moveTo(cx - 32, 92); ctx.lineTo(cx + 32, 92);
+
+    ctx.lineTo(cx + 26, 175); ctx.lineTo(cx - 26, 175); ctx.closePath(); ctx.stroke();
+
+    ctx.strokeStyle = '#00F5A0'; ctx.lineWidth = 2.5;
+
+    ctx.beginPath(); ctx.moveTo(cx, 74); ctx.lineTo(cx, 172); ctx.stroke();
+
+    for (let y = 98; y <= 160; y += 15) {
+
+      ctx.strokeStyle = 'rgba(0,245,160,0.45)'; ctx.lineWidth = 1.4;
+
+      ctx.beginPath(); ctx.moveTo(cx - 18, y + 6); ctx.lineTo(cx, y); ctx.lineTo(cx + 18, y + 6); ctx.stroke();
+
+    }
+
+    const sy = 25 + ((Math.sin(t * 0.9) + 1) / 2) * (h - 50);
+
+    const g = ctx.createLinearGradient(0, sy - 6, 0, sy + 6);
+
+    g.addColorStop(0, 'transparent'); g.addColorStop(0.5, 'rgba(0,240,255,0.85)'); g.addColorStop(1, 'transparent');
+
+    ctx.fillStyle = g; ctx.fillRect(20, sy - 6, w - 40, 12);
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace'; ctx.fillText('NEURAL PATHWAY TELEMETRY', 14, 18);
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+})();
+
+
+
+(function initScanCanvas() {
+
+  const c = document.getElementById('scanCanvas');
+
+  const ctx = c.getContext('2d');
+
+  function draw() {
+
+    c.width = c.clientWidth; c.height = c.clientHeight;
+
+    const w = c.width, h = c.height, cx = w / 2, cy = h / 2, t = Date.now() * 0.0022;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(56,189,248,0.42)'; ctx.lineWidth = 2;
+
+    ctx.beginPath(); ctx.ellipse(cx, cy, 56, 74, 0, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.beginPath(); ctx.moveTo(cx, cy - 70); ctx.lineTo(cx, cy + 70); ctx.stroke();
+
+    const pulse = 1 + 0.08 * Math.sin(t * 2);
+
+    ctx.fillStyle = 'rgba(0,245,160,0.26)'; ctx.beginPath(); ctx.ellipse(cx + 18, cy - 12, 24 * pulse, 18 * pulse, 0.3, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(168,85,247,0.46)'; ctx.beginPath(); ctx.ellipse(cx + 18, cy - 12, 13 * pulse, 10 * pulse, 0.3, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,138,0,0.88)'; ctx.beginPath(); ctx.arc(cx + 20, cy - 13, 6 * pulse, 0, Math.PI * 2); ctx.fill();
+
+    const ly = 26 + ((Math.sin(t) + 1) / 2) * (h - 52);
+
+    ctx.fillStyle = 'rgba(0,240,255,0.82)'; ctx.fillRect(24, ly, w - 48, 3);
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace'; ctx.fillText('AI SCANNING: WT / TC / ET', 14, 18);
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+})();
+
+
+
+function startArchCanvas(canvasId) {
+
+  const c = document.getElementById(canvasId);
+
+  if (!c) return;
+
+  const ctx = c.getContext('2d');
+
+  const nodes = [
+
+    { x: 0.10, label: '4x96³ MRI', sub: 'FLAIR/T1/ce/T2', col: '#00F0FF' },
+
+    { x: 0.28, label: 'Encoder', sub: '24→48→96→192', col: '#3B82F6' },
+
+    { x: 0.48, label: 'Bottleneck', sub: '384 ch · IN3d', col: '#A855F7' },
+
+    { x: 0.68, label: 'Att-Gates', sub: '3D Skip Focus', col: '#FF8A00' },
+
+    { x: 0.88, label: '3-Ch Out', sub: 'WT / TC / ET', col: '#00F5A0' }
+
+  ];
+
+  function draw() {
+
+    if (!document.body.contains(c)) return;
+
+    c.width = c.clientWidth || 500; c.height = c.clientHeight || 195;
+
+    const w = c.width, h = c.height, cy = h * 0.54, t = Date.now() * 0.0018;
+
+    ctx.clearRect(0, 0, w, h);
+
+
+
+    for (let i = 0; i < nodes.length - 1; i++) {
+
+      const x1 = nodes[i].x * w, x2 = nodes[i + 1].x * w;
+
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+
+      ctx.lineWidth = 2;
+
+      ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke();
+
+
+
+      const prog = (t + i * 0.28) % 1;
+
+      const px = x1 + (x2 - x1) * prog;
+
+      ctx.fillStyle = nodes[i + 1].col;
+
+      ctx.beginPath(); ctx.arc(px, cy, 4.4, 0, Math.PI * 2); ctx.fill();
+
+    }
+
+
+
+    ctx.strokeStyle = 'rgba(255, 138, 0, 0.30)';
+
+    ctx.setLineDash([4, 4]);
+
+    ctx.beginPath();
+
+    ctx.moveTo(nodes[1].x * w, cy - 26);
+
+    ctx.quadraticCurveTo(w * 0.48, 16, nodes[3].x * w, cy - 26);
+
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+
+
+    for (const n of nodes) {
+
+      const nx = n.x * w;
+
+      ctx.fillStyle = 'rgba(11, 18, 34, 0.96)';
+
+      ctx.strokeStyle = n.col;
+
+      ctx.lineWidth = 2;
+
+      ctx.beginPath(); ctx.roundRect(nx - 45, cy - 26, 90, 52, 10); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'center';
+
+      ctx.fillText(n.label, nx, cy - 4);
+
+      ctx.fillStyle = n.col; ctx.font = '600 9.5px Inter, sans-serif';
+
+      ctx.fillText(n.sub, nx, cy + 13);
+
+    }
+
+    ctx.textAlign = 'left';
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+}
+
+startArchCanvas('archCanvas');
+
+
+
+(function initNeuralSynapseCanvas() {
+
+  const c = document.getElementById('nnCanvas');
+
+  if (!c) return;
+
+  const ctx = c.getContext('2d');
+
+  const layers = [4, 6, 7, 5, 3];
+
+  const lColors = ['#00F0FF', '#3B82F6', '#A855F7', '#FF8A00', '#00F5A0'];
+
+  function draw() {
+
+    c.width = c.clientWidth || 480; c.height = c.clientHeight || 195;
+
+    const w = c.width, h = c.height, t = Date.now() * 0.0022;
+
+    ctx.clearRect(0, 0, w, h);
+
+
+
+    const pts = [];
+
+    layers.forEach((cnt, li) => {
+
+      const lx = (0.10 + (li / (layers.length - 1)) * 0.80) * w;
+
+      const colPts = [];
+
+      for (let ni = 0; ni < cnt; ni++) {
+
+        const ly = ((ni + 1) / (cnt + 1)) * h;
+
+        colPts.push({ x: lx, y: ly });
+
+      }
+
+      pts.push(colPts);
+
+    });
+
+
+
+    for (let li = 0; li < pts.length - 1; li++) {
+
+      for (let a = 0; a < pts[li].length; a++) {
+
+        for (let b = 0; b < pts[li + 1].length; b++) {
+
+          const p1 = pts[li][a], p2 = pts[li + 1][b];
+
+          const pulse = (Math.sin(t * 2 + a + b + li) + 1) * 0.5;
+
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.06 + pulse * 0.16})`;
+
+          ctx.lineWidth = 1;
+
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+
+
+
+          if ((a + b) % 4 === 0) {
+
+            const prog = (t * 0.45 + (a * 0.17 + b * 0.23)) % 1;
+
+            const px = p1.x + (p2.x - p1.x) * prog;
+
+            const py = p1.y + (p2.y - p1.y) * prog;
+
+            ctx.fillStyle = lColors[li + 1];
+
+            ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+
+          }
+
+        }
+
+      }
+
+    }
+
+
+
+    pts.forEach((colPts, li) => {
+
+      colPts.forEach((p, ni) => {
+
+        const glow = 4.5 + Math.sin(t * 3 + li + ni) * 1.3;
+
+        ctx.fillStyle = lColors[li];
+
+        ctx.beginPath(); ctx.arc(p.x, p.y, glow, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#030712';
+
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+
+      });
+
+    });
+
+
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+})();
+
+
+
+(function initEegCanvas() {
+
+  const c = document.getElementById('eegCanvas');
+
+  const ctx = c.getContext('2d');
+
+  let phase = 0;
+
+  function draw() {
+
+    c.width = c.clientWidth; c.height = c.clientHeight;
+
+    const w = c.width, h = c.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    phase += 0.08;
+
+    const series = [
+
+      { col: '#00F0FF', amp: 24, freq: 0.03, off: 0 },
+
+      { col: '#A855F7', amp: 18, freq: 0.045, off: 2 },
+
+      { col: '#00F5A0', amp: 13, freq: 0.06, off: 4 }
+
+    ];
+
+    for (const s of series) {
+
+      ctx.strokeStyle = s.col; ctx.lineWidth = 2; ctx.beginPath();
+
+      for (let x = 0; x < w; x += 3) {
+
+        const y = h / 2 + Math.sin(x * s.freq + phase + s.off) * s.amp * Math.sin(x * 0.008 + phase * 0.4);
+
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+
+      }
+
+      ctx.stroke();
+
+    }
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+})();
+
+
+
+(function initPatient3D() {
+
+  const c = document.getElementById('patient3dCanvas');
+
+  const ctx = c.getContext('2d');
+
+  let ang = 0;
+
+  function draw() {
+
+    c.width = c.clientWidth; c.height = c.clientHeight;
+
+    const w = c.width, h = c.height, sc = Math.min(w, h) * 0.42;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (!PATIENT_3D_PTS.length) {
+
+      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif';
+
+      ctx.fillText('Select a patient above and click Run 3D AI Diagnosis to render 3D tumor', 22, h / 2);
+
+      requestAnimationFrame(draw); return;
+
+    }
+
+    ang += 0.015;
+
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+
+    const proj = PATIENT_3D_PTS.map(p => {
+
+      const x1 = p[0] * ca - p[2] * sa, z1 = p[0] * sa + p[2] * ca;
+
+      const per = 2.5 / (2.5 - z1);
+
+      return { sx: w / 2 + x1 * sc * per, sy: h / 2 + p[1] * sc * per, z: z1, lbl: p[3], per };
+
+    }).sort((a, b) => a.z - b.z);
+
+    for (const p of proj) {
+
+      ctx.fillStyle = p.lbl === 4 ? '#FF8A00' : p.lbl === 1 ? '#FF2E93' : p.lbl === 2 ? '#00F5A0' : 'rgba(0,240,255,0.25)';
+
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, (p.lbl === 0 ? 1.7 : 2.8) * p.per, 0, Math.PI * 2); ctx.fill();
+
+    }
+
+    requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+})();
+
+
+
+function drawTrainChart(rows, targetId = 'trainChart') {
+
+  const c = document.getElementById(targetId);
+
+  if (!c) return;
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth || 480; c.height = c.clientHeight || 245;
+
+  const w = c.width, h = c.height, pad = 38;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (!rows.length) return;
+
+  ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+
+  for (let i = 0; i <= 4; i++) {
+
+    const y = pad + (i / 4) * (h - 2 * pad);
+
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - 14, y); ctx.stroke();
+
+    ctx.fillStyle = '#64748b'; ctx.font = '10px sans-serif'; ctx.fillText((1 - i * 0.25).toFixed(2), 4, y + 3);
+
+  }
+
+  const curves = [
+
+    { key: 'val_wt', col: '#00F0FF', name: 'WT' },
+
+    { key: 'val_tc', col: '#A855F7', name: 'TC' },
+
+    { key: 'val_et', col: '#FF8A00', name: 'ET' },
+
+    { key: 'val_mean', col: '#00F5A0', name: 'Mean' }
+
+  ];
+
+  curves.forEach((cv, idx) => {
+
+    ctx.strokeStyle = cv.col; ctx.lineWidth = 2.2; ctx.beginPath();
+
+    rows.forEach((r, i) => {
+
+      const x = pad + (i / Math.max(1, rows.length - 1)) * (w - pad - 18);
+
+      const y = h - pad - Number(r[cv.key] || 0) * (h - 2 * pad);
+
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+
+    });
+
+    ctx.stroke();
+
+    ctx.fillStyle = cv.col; ctx.fillRect(pad + idx * 72, 10, 12, 4);
+
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif'; ctx.fillText(cv.name, pad + idx * 72 + 16, 15);
+
+  });
+
+}
+
+
+
+function drawLossChart(rows) {
+
+  const c = document.getElementById('lossChart');
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const w = c.width, h = c.height, pad = 38;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (!rows.length) return;
+
+  const maxL = Math.max(...rows.map(r => Math.max(Number(r.train_loss || 0), Number(r.val_loss || 0))), 1);
+
+  [{ key: 'train_loss', col: '#00F0FF', name: 'Train Loss' }, { key: 'val_loss', col: '#FF2E93', name: 'Val Loss' }].forEach((cv, idx) => {
+
+    ctx.strokeStyle = cv.col; ctx.lineWidth = 2.2; ctx.beginPath();
+
+    rows.forEach((r, i) => {
+
+      const x = pad + (i / Math.max(1, rows.length - 1)) * (w - pad - 18);
+
+      const y = h - pad - (Number(r[cv.key] || 0) / maxL) * (h - 2 * pad);
+
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+
+    });
+
+    ctx.stroke();
+
+    ctx.fillStyle = cv.col; ctx.fillRect(pad + idx * 96, 10, 12, 4);
+
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif'; ctx.fillText(cv.name, pad + idx * 96 + 16, 15);
+
+  });
+
+}
+
+
+
+function drawHistogram(canvasId, values, bins, minV, maxV, color, unit = '') {
+
+  const c = document.getElementById(canvasId);
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const w = c.width, h = c.height, pad = 36;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (!values.length) return;
+
+  const counts = new Array(bins).fill(0);
+
+  const step = (maxV - minV) / bins || 1;
+
+  values.forEach(v => { const b = Math.min(bins - 1, Math.max(0, Math.floor((v - minV) / step))); counts[b]++; });
+
+  const maxC = Math.max(...counts, 1);
+
+  const bw = (w - pad - 18) / bins;
+
+  counts.forEach((cnt, i) => {
+
+    const bh = (cnt / maxC) * (h - 2 * pad);
+
+    const x = pad + i * bw + 2, y = h - pad - bh;
+
+    ctx.fillStyle = color; ctx.fillRect(x, y, Math.max(4, bw - 4), bh);
+
+    if (cnt > 0) { ctx.fillStyle = '#e2e8f0'; ctx.font = '10px sans-serif'; ctx.fillText(cnt, x + 2, y - 4); }
+
+    if (i % 2 === 0) { ctx.fillStyle = '#64748b'; ctx.font = '9.5px sans-serif'; ctx.fillText((minV + i * step).toFixed(2) + unit, x, h - 14); }
+
+  });
+
+}
+
+
+
+function drawDonut(canvasId, items, centerTxt = '') {
+
+  const c = document.getElementById(canvasId);
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const w = c.width, h = c.height, cx = w * 0.34, cy = h * 0.52, r = Math.min(w, h) * 0.33;
+
+  ctx.clearRect(0, 0, w, h);
+
+  const tot = items.reduce((s, it) => s + Number(it.val || 0), 0) || 1;
+
+  let ang = -Math.PI / 2;
+
+  items.forEach((it, idx) => {
+
+    const slice = (Number(it.val || 0) / tot) * Math.PI * 2;
+
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, ang, ang + slice); ctx.closePath();
+
+    ctx.fillStyle = it.col; ctx.fill();
+
+    ang += slice;
+
+    const ly = 44 + idx * 28, lx = w * 0.64;
+
+    ctx.fillStyle = it.col; ctx.fillRect(lx, ly, 11, 11);
+
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+
+    ctx.fillText(`${it.lbl}: ${Number(it.val).toFixed(1)}`, lx + 17, ly + 10);
+
+  });
+
+  ctx.fillStyle = '#070b18'; ctx.beginPath(); ctx.arc(cx, cy, r * 0.56, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+
+  ctx.fillText(centerTxt, cx, cy + 5); ctx.textAlign = 'left';
+
+}
+
+
+
+function drawGroupedBar(canvasId, groups) {
+
+  const c = document.getElementById(canvasId);
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const w = c.width, h = c.height, pad = 36;
+
+  ctx.clearRect(0, 0, w, h);
+
+  const gw = (w - pad - 20) / groups.length;
+
+  groups.forEach((g, gi) => {
+
+    g.bars.forEach((b, bi) => {
+
+      const bw = gw / (g.bars.length + 1);
+
+      const x = pad + gi * gw + bi * bw + 6;
+
+      const bh = Math.min(1, b.val) * (h - 2 * pad);
+
+      ctx.fillStyle = b.col; ctx.fillRect(x, h - pad - bh, bw - 4, bh);
+
+      ctx.fillStyle = '#fff'; ctx.font = '10px sans-serif'; ctx.fillText((b.val * 100).toFixed(0) + '%', x, h - pad - bh - 4);
+
+    });
+
+    ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.fillText(g.label, pad + gi * gw + 18, h - 12);
+
+  });
+
+}
+
+
+
+function drawScatter(canvasId, pts) {
+
+  const c = document.getElementById(canvasId);
+
+  const ctx = c.getContext('2d');
+
+  c.width = c.clientWidth; c.height = c.clientHeight;
+
+  const w = c.width, h = c.height, pad = 38;
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (!pts.length) return;
+
+  const maxY = Math.max(...pts.map(p => p.y), 25);
+
+  ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+
+  ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad); ctx.lineTo(w - 14, h - pad); ctx.stroke();
+
+  pts.forEach(p => {
+
+    const x = pad + p.x * (w - pad - 20);
+
+    const y = h - pad - (p.y / maxY) * (h - 2 * pad);
+
+    ctx.fillStyle = p.grade === 'HGG' ? 'rgba(0,240,255,0.82)' : 'rgba(255,138,0,0.88)';
+
+    ctx.beginPath(); ctx.arc(x, y, 4.2, 0, Math.PI * 2); ctx.fill();
+
+  });
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+
+  ctx.fillText('WT Dice (0 -> 1)', w / 2 - 30, h - 10);
+
+  ctx.fillText('HD95', 6, 18);
+
+}
+
+
+
+function renderUpgradeComparison(targetId = 'upgrade-comparison') {
+
+  const cmp = STORE.comparison || {};
+
+  const b = cmp.baseline || {};
+
+  const u = cmp.upgraded || {};
+
+  const el = document.getElementById(targetId);
+
+  if (!el) return;
+
+
+
+  const rows = [
+
+    { lbl: 'Whole Tumor Dice (WT)', base: (b.wt_dice || 0.8853) * 100, cur: (u.wt_dice || 0.9029) * 100, unit: '%', higher: true },
+
+    { lbl: 'Tumor Core Dice (TC)', base: (b.tc_dice || 0.7802) * 100, cur: (u.tc_dice || 0.8170) * 100, unit: '%', higher: true },
+
+    { lbl: 'Enhancing Tumor Dice (ET)', base: (b.et_dice || 0.7015) * 100, cur: (u.et_dice || 0.7563) * 100, unit: '%', higher: true },
+
+    { lbl: 'Enhancing Tumor HD95 (mm)', base: b.et_hd95 || 13.58, cur: u.et_hd95 || 4.33, unit: ' mm', higher: false }
+
+  ];
+
+
+
+  el.innerHTML = rows.map(r => {
+
+    const diff = r.cur - r.base;
+
+    const sign = diff > 0 ? '+' : '';
+
+    const pctBase = r.higher ? r.base : Math.min(100, (r.base / 16) * 100);
+
+    const pctCur = r.higher ? r.cur : Math.min(100, (r.cur / 16) * 100);
+
+    return `
+
+      <div class="cmp-row">
+
+        <div class="cmp-head">
+
+          <span>${r.lbl}: <b style="color:#94a3b8">${r.base.toFixed(2)}${r.unit}</b> → <b style="color:#fff">${r.cur.toFixed(2)}${r.unit}</b></span>
+
+          <span class="cmp-delta">${sign}${diff.toFixed(2)}${r.unit}</span>
+
+        </div>
+
+        <div class="cmp-track">
+
+          <div class="cmp-base" style="width:${pctBase.toFixed(1)}%"></div>
+
+          <div class="cmp-new" style="width:${pctCur.toFixed(1)}%"></div>
+
+        </div>
+
+      </div>`;
+
+  }).join('');
+
+}
+
+
+
+function renderPowerBI() {
+
+  const grade = document.getElementById('pbi-grade').value;
+
+  const tier = document.getElementById('pbi-vol-tier').value;
+
+  const metric = document.getElementById('pbi-hist-metric').value;
+
+
+
+  const volMap = {};
+
+  (STORE.vol.rows || []).forEach(r => volMap[r.id] = Number(r.gt_wt_ml || 0));
+
+
+
+  const filtered = (STORE.eval.rows || []).filter(r => {
+
+    if (grade !== 'ALL' && r.grade !== grade) return false;
+
+    const v = volMap[r.id] || 0;
+
+    if (tier === 'SMALL' && v >= 50) return false;
+
+    if (tier === 'MED' && (v < 50 || v > 120)) return false;
+
+    if (tier === 'LARGE' && v <= 120) return false;
+
+    return true;
+
+  });
+
+
+
+  document.getElementById('pbi-count-pill').textContent = `${filtered.length} Filtered Test Cases`;
+
+  const avg = key => filtered.length ? (filtered.reduce((s, r) => s + Number(r[key] || 0), 0) / filtered.length) : 0;
+
+
+
+  document.getElementById('pbi-kpis').innerHTML =
+
+    makeKpi('Filtered Cases', filtered.length, `Grade: ${grade} | Tier: ${tier}`, '', null, 'users') +
+
+    makeKpi('Filtered Mean WT', (avg('dice_wt') * 100).toFixed(2) + '%', 'Whole Tumor Dice', 'emerald', avg('dice_wt') * 100, 'target') +
+
+    makeKpi('Filtered Mean TC', (avg('dice_tc') * 100).toFixed(2) + '%', 'Tumor Core Dice', 'purple', avg('dice_tc') * 100, 'activity') +
+
+    makeKpi('Filtered Mean ET', (avg('dice_et') * 100).toFixed(2) + '%', 'Enhancing Tumor Dice', 'amber', avg('dice_et') * 100, 'cube');
+
+
+
+  drawHistogram('pbiDiceHist', filtered.map(r => Number(r[metric] || 0)), 10, 0.3, 1.0, '#00F0FF');
+
+  const edaVols = (STORE.eda.features || []).map(f => Number(f.wt_ml || 0)).filter(v => v > 0);
+
+  drawHistogram('pbiVolHist', edaVols, 10, 0, Math.max(...edaVols, 250), '#A855F7', '');
+
+
+
+  const hgg = filtered.filter(r => r.grade === 'HGG');
+
+  const lgg = filtered.filter(r => r.grade === 'LGG');
+
+  drawDonut('pbiDonut', [{ lbl: 'HGG', val: hgg.length, col: '#00F0FF' }, { lbl: 'LGG', val: lgg.length, col: '#FF8A00' }], `${filtered.length} Cases`);
+
+
+
+  const mAvg = (arr, k) => arr.length ? arr.reduce((s, r) => s + Number(r[k] || 0), 0) / arr.length : 0;
+
+  drawGroupedBar('pbiGradeBar', [
+
+    { label: 'HGG', bars: [{ val: mAvg(hgg, 'dice_wt'), col: '#00F0FF' }, { val: mAvg(hgg, 'dice_tc'), col: '#A855F7' }, { val: mAvg(hgg, 'dice_et'), col: '#FF8A00' }] },
+
+    { label: 'LGG', bars: [{ val: mAvg(lgg, 'dice_wt'), col: '#00F0FF' }, { val: mAvg(lgg, 'dice_tc'), col: '#A855F7' }, { val: mAvg(lgg, 'dice_et'), col: '#FF8A00' }] }
+
+  ]);
+
+  drawScatter('pbiScatter', filtered.map(r => ({ x: Number(r.dice_wt || 0), y: Number(r.hd95_wt || 0), grade: r.grade })));
+
+}
+
+
+
+function getSlides() {
+
+  const ev = STORE.eval.summary || {};
+
+  const d = ev.mean_dice || {};
+
+  const h = ev.mean_hd95 || {};
+
+  const vs = STORE.vol.summary || {};
+
+  const wtV = vs.WT || {};
+
+  const tcV = vs.TC || {};
+
+  const etV = vs.ET || {};
+
+  const ep = STORE.overview.epochs_trained || 100;
+
+  const assets = STORE.assets || {};
+
+  const overlays = assets.overlays || [];
+
+  const edaImgs = assets.eda || [];
+
+  const volPlots = assets.volumetry || [];
+
+  const survPlot = assets.survival || '';
+
+  const valFigs = assets.validation_figures || [];
+
+
+
+  return [
+
+    {
+
+      kicker: 'Slide 01 · DEPI Graduation Project',
+
+      title: 'NeuroVision AI: 3D Multimodal Brain Tumor MRI Segmentation & Analytics',
+
+      sub: 'An end-to-end Deep Learning, 3D Volumetry & Radiomic Survival suite on BraTS 2020 with real-time GPU deployment.',
+
+      media: { type: 'brain' },
+
+      boxes: [
+
+        { ico: 'target', h: 'Whole Tumor Dice', p: ((d.WT || 0.9029) * 100).toFixed(2) + '% across 55 held-out test patients (TTA).' },
+
+        { ico: 'cube', h: 'Volumetry Pearson r', p: Number(wtV.pearson_r || 0.9894).toFixed(4) + ' linear agreement vs Ground Truth.' },
+
+        { ico: 'cpu', h: 'Hardware & Stack', p: 'PyTorch + MONAI 3D Attention U-Net (3.30M) served via Starlette.' }
+
+      ],
+
+      notes: 'Introduce NeuroVision AI as a complete clinical decision-support platform unifying 3D segmentation, mL volumetry, and survival modeling.'
+
+    },
+
+    {
+
+      kicker: 'Slide 02 · Clinical Problem',
+
+      title: 'Why Automated 3D Brain Tumor Segmentation Matters',
+
+      sub: 'Manual 3D MRI annotation across 4 sequences takes 15-30 minutes per patient and suffers inter-observer variability.',
+
+      media: overlays.length ? { type: 'imgs', srcs: overlays.slice(0, 2), cap: 'Clinical Tumor Regions Overlay (Click to Zoom)' } : { type: 'brain' },
+
+      boxes: [
+
+        { ico: 'shield', h: 'Whole Tumor (WT)', p: 'Edema + Core + Enhancing (labels 1, 2, 4): guides radiotherapy CTV margins.' },
+
+        { ico: 'activity', h: 'Tumor Core (TC)', p: 'Necrotic + Enhancing (labels 1, 4): defines primary neurosurgical resection target.' },
+
+        { ico: 'target', h: 'Enhancing Tumor (ET)', p: 'Active contrast-uptaking rim (label 4): marks blood-brain barrier breakdown.' }
+
+      ],
+
+      notes: 'Explain the three BraTS clinical sub-regions clearly using the real MRI overlay visuals.'
+
+    },
+
+    {
+
+      kicker: 'Slide 03 · BraTS 2020 Dataset',
+
+      title: '4 Co-Registered 3D MRI Modalities (369 Train + 125 Validation)',
+
+      sub: 'Every patient volume has shape 240x240x155 at 1 mm3 isotropic resolution across four complementary MRI contrasts.',
+
+      media: edaImgs.length > 1 ? { type: 'imgs', srcs: edaImgs.slice(0, 2), cap: 'BraTS 2020 Cohort Distributions & Intensity Profiles' } : null,
+
+      boxes: [
+
+        { ico: 'cpu', h: 'T2-FLAIR & T2', p: 'Suppresses CSF to isolate peritumoral edema and infiltrative Whole Tumor margins.' },
+
+        { ico: 'target', h: 'T1 & T1ce (Gd)', p: 'T1 maps normal anatomy; T1ce Gadolinium lights up active Enhancing Tumor & Necrotic Core.' },
+
+        { ico: 'users', h: 'Stratified Split', p: 'Leakage-free patient split: 259 Train (70%) / 55 Val (15%) / 55 Held-Out Test (15%).' }
+
+      ],
+
+      notes: 'Emphasize patient-level stratification by HGG/LGG tumor grade so zero slices leak between train and test.'
+
+    },
+
+    {
+
+      kicker: 'Slide 04 · Unified Preprocessing',
+
+      title: 'Brain-BBox Cropping, Clipping & Leakage-Free Normalization',
+
+      sub: 'Shared preprocessing between training (dataset.py) and live inference (predict.py) guarantees zero train-inference skew.',
+
+      media: edaImgs.length > 2 ? { type: 'imgs', srcs: edaImgs.slice(2, 4), cap: 'Spatial Normalization & Feature Distributions' } : null,
+
+      boxes: [
+
+        { ico: 'cube', h: 'Tight Brain BBox', p: 'Crops non-zero brain region with margin=4, removing ~45% empty background voxels.' },
+
+        { ico: 'activity', h: '0.5-99.5% Clip + Z-Score', p: 'Clips outlier MRI spikes and standardizes intensity (mean=0, std=1) inside the brain mask.' },
+
+        { ico: 'target', h: 'ET-Aware Patching', p: '40% of 96x96x96 foreground patches are centered on Enhancing Tumor (label 3).' }
+
+      ],
+
+      notes: 'Highlight that aligning preprocessing across training and inference fixed early validation discrepancies.'
+
+    },
+
+    {
+
+      kicker: 'Slide 05 · Phase 1 EDA & Radiomics',
+
+      title: 'Exploratory Spatial Atlas & 63 Radiomic Features (369 Cases)',
+
+      sub: 'Quantified tumor spatial priors, HGG vs LGG distributions, and 63 morphometric biomarkers.',
+
+      media: edaImgs.length ? { type: 'imgs', srcs: edaImgs.slice(0, 4), cap: 'Phase 1 EDA & Spatial Tumor Atlas Gallery' } : null,
+
+      boxes: [
+
+        { ico: 'cube', h: '63 Radiomic Features', p: 'Sub-region volumes, brain-occupancy %, surface irregularity, sphericity, and intensity quantiles.' },
+
+        { ico: 'activity', h: 'HGG vs LGG Gap', p: 'HGG tumors show significantly larger Enhancing Tumor (ET) and Necrotic Core ratios.' }
+
+      ],
+
+      notes: 'Click any EDA figure to zoom in for the committee.'
+
+    },
+
+    {
+
+      kicker: 'Slide 06 · 3D Deep Learning Architecture',
+
+      title: '3D Attention U-Net (3.30M Params) with InstanceNorm3d',
+
+      sub: 'Upgraded encoder-decoder with 3D Attention Gates and InstanceNorm3d for rock-solid small-batch volumetric convergence.',
+
+      media: { type: 'arch' },
+
+      boxes: [
+
+        { ico: 'cpu', h: '5-Stage Hierarchy', p: 'Channels [24, 48, 96, 192, 384] processing 4x96x96x96 patches under FP16 AMP.' },
+
+        { ico: 'target', h: 'Attention Gates', p: 'Filter skip connections to suppress healthy tissue and sharpen irregular tumor borders.' },
+
+        { ico: 'activity', h: 'Poly LR + Fixed EMA', p: 'AdamW + Poly LR decay (1 - ep/epochs)^0.9 + Exponential Moving Average weights.' }
+
+      ],
+
+      notes: 'Point to the live animated packet flow showing how Attention Gates connect Encoder and Decoder.'
+
+    },
+
+    {
+
+      kicker: 'Slide 07 · SOTA Loss & Inference',
+
+      title: 'RegionDiceBCE Loss, 4-View TTA & BraTS Post-Processing',
+
+      sub: 'Optimizing directly on overlapping clinical regions (WT, TC, ET) bridges the gap between training loss and BraTS Dice/HD95.',
+
+      boxes: [
+
+        { ico: 'shield', h: 'RegionDiceBCE Loss', p: '3 hierarchical sigmoid channels (WT = 1+2+3, TC = 1+3, ET = 3) with batch-level Dice + BCE.' },
+
+        { ico: 'activity', h: 'Physics Augmentation', p: '3D spatial flips/rotations + Gamma contrast (0.75-1.35) + 3D bias-field intensity ramps.' },
+
+        { ico: 'target', h: '4-View TTA + Clean', p: 'Sliding-window TTA (50% overlap) + connected-component removal of tiny (<50 vox) specks.' }
+
+      ],
+
+      notes: 'Explain how removing tiny ET specks (<50 voxels -> NCR) sharply reduces false-positive Enhancing Tumor predictions.'
+
+    },
+
+    {
+
+      kicker: 'Slide 08 · 100-Epoch Training Convergence',
+
+      title: 'Smooth, Stable Convergence Across ' + ep + ' Epochs on Tesla T4',
+
+      sub: 'Full-volume sliding-window validation every 10 epochs selected the true best checkpoint (FullVal Mean Dice 0.8567 at Epoch 90).',
+
+      media: { type: 'trainchart' },
+
+      boxes: [
+
+        { ico: 'target', h: 'Real Full-Volume Val', p: 'Checkpoints are selected by full-volume sliding-window Dice, not noisy patch averages.' },
+
+        { ico: 'activity', h: 'No Overfitting', p: 'Validation Dice climbs steadily across WT, TC, and ET alongside smooth Train/Val loss decay.' }
+
+      ],
+
+      notes: 'Show how the curves rise smoothly without divergence thanks to InstanceNorm3d and Poly LR.'
+
+    },
+
+    {
+
+      kicker: 'Slide 09 · Quantitative Breakthrough',
+
+      title: 'Baseline (60ep) vs. Upgraded SOTA (' + ep + 'ep) on 55 Held-Out Test Cases',
+
+      sub: 'Every metric improved substantially after upgrading architecture, normalization, sampling, and loss.',
+
+      media: { type: 'comparison' },
+
+      boxes: [
+
+        { ico: 'target', h: 'Dice Gains', p: 'WT: 88.53% -> ' + ((d.WT || 0.9029) * 100).toFixed(2) + '% | TC: 78.02% -> ' + ((d.TC || 0.8170) * 100).toFixed(2) + '% | ET: 70.15% -> ' + ((d.ET || 0.7563) * 100).toFixed(2) + '%' },
+
+        { ico: 'shield', h: 'HD95 Boundary Drop', p: 'WT: 11.75 -> ' + (h.WT || 7.45).toFixed(2) + ' mm | TC: 11.68 -> ' + (h.TC || 8.29).toFixed(2) + ' mm | ET: 13.58 -> ' + (h.ET || 4.33).toFixed(2) + ' mm (-68.1%!).' }
+
+      ],
+
+      notes: 'This is the centerpiece slide: +5.48% ET Dice and a 68.1% reduction in ET HD95 boundary error.'
+
+    },
+
+    {
+
+      kicker: 'Slide 10 · Qualitative MRI Overlays',
+
+      title: 'Ground Truth vs. AI Prediction Overlays (55 Held-Out Test Set)',
+
+      sub: 'Side-by-side visual verification on Best, Median, and Challenging test patients confirms sharp anatomical alignment.',
+
+      media: overlays.length ? { type: 'imgs', srcs: overlays.slice(0, 4), cap: 'Held-Out Test Overlays (Best / Median / Hard Cases - Click to Zoom)' } : null,
+
+      boxes: [
+
+        { ico: 'target', h: 'Sharp Margins', p: 'Edema (Green), Necrotic Core (Red/Violet), and Enhancing Ring (Amber) align closely with radiologist GT.' },
+
+        { ico: 'shield', h: 'Zero Background Noise', p: 'Connected-component filtering eliminates isolated false positives outside the tumor bed.' }
+
+      ],
+
+      notes: 'Click any overlay image to open the full-resolution lightbox for the committee.'
+
+    },
+
+    {
+
+      kicker: 'Slide 11 · 3D Volumetry & Survival ML',
+
+      title: 'Clinical Volumetry (r = ' + Number(wtV.pearson_r || 0.9894).toFixed(4) + ') & 5-Fold Survival ML',
+
+      sub: 'Calibrated mL volumetry and Bland-Altman agreement paired with 235-patient 5-Fold CV survival stratification.',
+
+      media: (volPlots.length || survPlot) ? { type: 'imgs', srcs: [...volPlots, ...(survPlot ? [survPlot] : [])], cap: 'Scatter Correlation, Bland-Altman & Survival ML Plots (Click to Zoom)' } : null,
+
+      boxes: [
+
+        { ico: 'cube', h: 'Volumetry Agreement', p: 'WT MAE ' + Number(wtV.mae_ml || 7.06).toFixed(2) + ' mL (r=' + Number(wtV.pearson_r || 0.9894).toFixed(4) + ') | TC MAE ' + Number(tcV.mae_ml || 7.84).toFixed(2) + ' mL | ET MAE ' + Number(etV.mae_ml || 3.99).toFixed(2) + ' mL.' },
+
+        { ico: 'activity', h: 'Survival ML (235 Cases)', p: '3-Class LogReg Acc 52.8% (F1 0.501); Random Forest Regression MAE 246.9 days (Spearman 0.396).' }
+
+      ],
+
+      notes: 'Explain how volumetric Pearson r = 0.9894 makes automated longitudinal tumor tracking clinically viable.'
+
+    },
+
+    {
+
+      kicker: 'Slide 12 · Deployment & Validation-125',
+
+      title: 'Real-Time RTX 2050 Web Platform & 125 Validation Cohort',
+
+      sub: 'NeuroVision AI bridges research-grade 3D deep learning and interactive clinical usability in a single full-stack suite.',
+
+      media: valFigs.length ? { type: 'imgs', srcs: valFigs.slice(0, 4), cap: '125 Unlabeled BraTS Validation Predictions (Click to Zoom)' } : null,
+
+      boxes: [
+
+        { ico: 'cpu', h: 'Fast Local Inference', p: 'Runs 3D Attention U-Net (3.30M) locally on NVIDIA RTX 2050 (4 GB VRAM) with cached 155-slice scrubbing.' },
+
+        { ico: 'users', h: 'Power BI & Live Demo', p: 'Interactive cohort slicers, 3D tumor point clouds, and downloadable NIfTI masks + clinical reports.' },
+
+        { ico: 'shield', h: 'Future Roadmap', p: 'Multi-center external validation, SwinUNETR ensemble fusion, and hospital PACS/DICOM integration.' }
+
+      ],
+
+      notes: 'Thank the committee and switch to the Live 3D AI Diagnosis tab to run a live patient scan!'
+
+    }
+
+  ];
+
+}
+
+
+
+function renderSlide() {
+
+  const slides = getSlides();
+
+  if (CURRENT_SLIDE >= slides.length) CURRENT_SLIDE = 0;
+
+  if (CURRENT_SLIDE < 0) CURRENT_SLIDE = slides.length - 1;
+
+  const s = slides[CURRENT_SLIDE];
+
+
+
+  document.getElementById('slide-counter').textContent = `Slide ${CURRENT_SLIDE + 1} / ${slides.length}`;
+
+  document.getElementById('pres-progress-fill').style.width = `${((CURRENT_SLIDE + 1) / slides.length) * 100}%`;
+
+  document.getElementById('slide-dots').innerHTML = slides.map((_, idx) =>
+
+    `<button class="slide-dot ${idx === CURRENT_SLIDE ? 'active' : ''}" onclick="goSlide(${idx})">${idx + 1}</button>`
+
+  ).join('');
+
+
+
+  let mediaHtml = '';
+
+  if (s.media) {
+
+    if (s.media.type === 'imgs' && s.media.srcs && s.media.srcs.length) {
+
+      mediaHtml = `<div class="slide-media"><div class="slide-imgs-grid">${s.media.srcs.map(src => `<img src="${src}" onclick="openLightbox('${src}')" />`).join('')}</div><small>${s.media.cap}</small></div>`;
+
+    } else if (s.media.type === 'brain') {
+
+      mediaHtml = `<div class="slide-media"><canvas id="slideBrainCanvas" class="holo" style="height:245px;"></canvas><small>Live 3D Interactive Tumor Hologram</small></div>`;
+
+    } else if (s.media.type === 'arch') {
+
+      mediaHtml = `<div class="slide-media"><canvas id="slideArchCanvas" class="arch-box" style="height:210px;"></canvas><small>Live 3D Attention U-Net Dataflow</small></div>`;
+
+    } else if (s.media.type === 'trainchart') {
+
+      mediaHtml = `<div class="slide-media"><canvas id="slideTrainCanvas" class="chart-box" style="height:240px;"></canvas><small>100-Epoch Validation Dice Progression</small></div>`;
+
+    } else if (s.media.type === 'comparison') {
+
+      mediaHtml = `<div class="slide-media"><div id="slideComparisonBox"></div><small>Baseline (60ep) vs Upgraded SOTA (100ep)</small></div>`;
+
+    }
+
+  }
+
+
+
+  const boxesHtml = `<div class="slide-grid">${s.boxes.map(b => `<div class="slide-box"><h5>${KPI_ICONS[b.ico] || KPI_ICONS.target}${b.h}</h5><p>${b.p}</p></div>`).join('')}</div>`;
+
+
+
+  document.getElementById('slide-stage').innerHTML = `
+
+    <div>
+
+      <div class="slide-kicker">${s.kicker}</div>
+
+      <div class="slide-title">${s.title}</div>
+
+      <div class="slide-sub">${s.sub}</div>
+
+    </div>
+
+    ${mediaHtml ? `<div class="slide-split">${boxesHtml}${mediaHtml}</div>` : boxesHtml}
+
+    <div class="speaker-notes"><strong>Presenter Note:</strong> ${s.notes}</div>
+
+  `;
+
+
+
+  if (s.media?.type === 'brain') setTimeout(() => startBrainHolo('slideBrainCanvas'), 30);
+
+  if (s.media?.type === 'arch') setTimeout(() => startArchCanvas('slideArchCanvas'), 30);
+
+  if (s.media?.type === 'trainchart') setTimeout(() => drawTrainChart(STORE.train, 'slideTrainCanvas'), 30);
+
+  if (s.media?.type === 'comparison') setTimeout(() => renderUpgradeComparison('slideComparisonBox'), 30);
+
+}
+
+
+
+function nextSlide() { CURRENT_SLIDE++; renderSlide(); }
+
+function prevSlide() { CURRENT_SLIDE--; renderSlide(); }
+
+function goSlide(idx) { CURRENT_SLIDE = idx; renderSlide(); }
+
+function togglePresFullscreen() {
+
+  const el = document.getElementById('pres-shell');
+
+  if (!document.fullscreenElement) el.requestFullscreen(); else document.exitFullscreen();
+
+}
+
+function toggleAutoPlay() {
+
+  const btn = document.getElementById('btn-autoplay');
+
+  if (AUTOPLAY_TIMER) {
+
+    clearInterval(AUTOPLAY_TIMER);
+
+    AUTOPLAY_TIMER = null;
+
+    btn.textContent = 'Auto-Play';
+
+    return;
+
+  }
+
+  btn.textContent = 'Stop Auto';
+
+  AUTOPLAY_TIMER = setInterval(() => { nextSlide(); }, 6000);
+
+}
+
+
+
+window.addEventListener('keydown', e => {
+
+  const presActive = document.getElementById('tab-presentation')?.classList.contains('active');
+
+  if (!presActive) return;
+
+  if (e.key === 'ArrowRight') nextSlide();
+
+  if (e.key === 'ArrowLeft') prevSlide();
+
+});
+
+
+
+async function initDashboard() {
+
+  const [ov, tr, ev, vol, surv, val125, eda, pts, cmp, health, assets] = await Promise.all([
+
+    fetchJsonSafe('/api/overview', {}),
+
+    fetchJsonSafe('/api/training-log', { rows: [] }),
+
+    fetchJsonSafe('/api/evaluation', { summary: {}, rows: [], overlays: [] }),
+
+    fetchJsonSafe('/api/volumetry', { summary: {}, rows: [], plots: [] }),
+
+    fetchJsonSafe('/api/survival', { summary: {}, rows: [] }),
+
+    fetchJsonSafe('/api/validation-125', { summary: {}, rows: [], figures: [] }),
+
+    fetchJsonSafe('/api/eda', { images: [], features: [] }),
+
+    fetchJsonSafe('/api/patients', { patients: [], groups: { validation: [], training: [] } }),
+
+    fetchJsonSafe('/api/comparison', {}),
+
+    fetchJsonSafe('/api/health', {}),
+
+    fetchJsonSafe('/api/presentation-assets', {})
+
+  ]);
+
+
+
+  STORE = { overview: ov, train: tr.rows || [], eval: ev, vol, surv, val125, eda, comparison: cmp, health, assets };
+
+
+
+  try {
+
+    const sel = document.getElementById('patient-select');
+
+    const valList = pts.groups?.validation || [];
+
+    const trList = pts.groups?.training || [];
+
+    const totalPts = valList.length + trList.length || (pts.patients || []).length;
+
+    document.getElementById('patient-count-tag').textContent = `${totalPts} Available Cases`;
+
+    let optHtml = '';
+
+    if (valList.length) {
+
+      optHtml += `<optgroup label="Validation Cohort (${valList.length} Unlabeled)">` + valList.map(p => `<option value="${p}">${p}</option>`).join('') + `</optgroup>`;
+
+    }
+
+    if (trList.length) {
+
+      optHtml += `<optgroup label="Training / Test Cohort (${trList.length} Cases)">` + trList.map(p => `<option value="${p}">${p}</option>`).join('') + `</optgroup>`;
+
+    }
+
+    if (!optHtml && (pts.patients || []).length) {
+
+      optHtml = pts.patients.map(p => `<option value="${p}">${p}</option>`).join('');
+
+    }
+
+    sel.innerHTML = optHtml || '<option value="">No BraTS patient folders found in archive/</option>';
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    if (health.gpu_name) {
+
+      document.getElementById('gpu-name-txt').textContent = health.gpu_available ? `${health.gpu_name} (${health.vram_gb} GB)` : 'CPU Inference Node';
+
+    }
+
+    const baseCh = health.model_config?.base_channels || 24;
+
+    document.getElementById('model-params-txt').textContent = baseCh >= 24 ? '3.30M' : '1.47M';
+
+  } catch (e) { console.error(e); }
+
+
+
+  const d = (ev.summary || {}).mean_dice || (ov.eval || {}).mean_dice || {};
+
+  const h = (ev.summary || {}).mean_hd95 || (ov.eval || {}).mean_hd95 || {};
+
+  const vs = vol.summary || ov.volumetry || {};
+
+  const wtR = (vs.WT || {}).pearson_r || 0;
+
+  const epCount = ov.epochs_trained || 100;
+
+
+
+  try {
+
+    document.getElementById('train-chart-title').textContent = `${epCount}-Epoch Validation Dice Curves`;
+
+    document.getElementById('top-status').textContent = `${epCount} Epochs · Test WT Dice ${((d.WT || 0) * 100).toFixed(2)}%`;
+
+    if (wtR) {
+
+      document.getElementById('vol-banner-sub').textContent = `Predicted vs Ground Truth Volume (mL) · Pearson r = ${Number(wtR).toFixed(4)}`;
+
+    }
+
+    document.getElementById('overview-kpis').innerHTML =
+
+      makeKpi('Test Whole Tumor Dice', ((d.WT || 0) * 100).toFixed(2) + '%', '55 Held-Out Patients (TTA)', '', (d.WT || 0) * 100, 'target') +
+
+      makeKpi('Volumetry Pearson r', Number(wtR).toFixed(4), 'Predicted vs GT Volume', 'emerald', Number(wtR) * 100, 'cube') +
+
+      makeKpi('Test TC / ET Dice', `${((d.TC || 0) * 100).toFixed(2)}% / ${((d.ET || 0) * 100).toFixed(2)}%`, 'Core & Enhancing Tumor', 'purple', (d.TC || 0) * 100, 'activity') +
+
+      makeKpi('Validation Cohort', (val125.summary || {}).n_processed || 125, 'Unlabeled 3D Inference', 'amber', 100, 'users');
+
+
+
+    drawTrainChart(STORE.train);
+
+    drawLossChart(STORE.train);
+
+    renderUpgradeComparison();
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    document.getElementById('eval-kpis').innerHTML =
+
+      makeKpi('Whole Tumor Dice', ((d.WT || 0) * 100).toFixed(2) + '%', `HD95: ${(h.WT || 0).toFixed(2)} mm`, '', (d.WT || 0) * 100, 'target') +
+
+      makeKpi('Tumor Core Dice', ((d.TC || 0) * 100).toFixed(2) + '%', `HD95: ${(h.TC || 0).toFixed(2)} mm`, 'purple', (d.TC || 0) * 100, 'activity') +
+
+      makeKpi('Enhancing Tumor Dice', ((d.ET || 0) * 100).toFixed(2) + '%', `HD95: ${(h.ET || 0).toFixed(2)} mm`, 'amber', (d.ET || 0) * 100, 'cube') +
+
+      makeKpi('Test Patients', (ev.rows || []).length, 'Stratified Hold-Out Split', 'emerald', 100, 'users');
+
+    renderEvalTable();
+
+    document.getElementById('eval-gallery').innerHTML = (ev.overlays || []).map(u => `<div class="img-card" onclick="openLightbox('${u}')"><img src="${u}" /><div class="cap">${u.split('/').pop()}</div></div>`).join('');
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    document.getElementById('vol-kpis').innerHTML = ['WT', 'TC', 'ET'].map((k, idx) => {
+
+      const s = vs[k] || {};
+
+      const cls = idx === 1 ? 'purple' : (idx === 2 ? 'amber' : 'emerald');
+
+      return makeKpi(`${k} MAE (mL)`, Number(s.mae_ml || 0).toFixed(2), `r=${Number(s.pearson_r || 0).toFixed(4)} | Bias=${Number(s.bias_ml || 0).toFixed(2)}`, cls, Number(s.pearson_r || 0) * 100, 'cube');
+
+    }).join('');
+
+    document.getElementById('vol-gallery').innerHTML = (vol.plots || []).map(u => `<div class="img-card" onclick="openLightbox('${u}')"><img src="${u}" /><div class="cap">${u.split('/').pop()}</div></div>`).join('');
+
+    document.getElementById('vol-tbody').innerHTML = (vol.rows || []).map(r => `<tr><td>${r.id}</td><td>${r.gt_wt_ml}</td><td>${r.pred_wt_ml}</td><td>${r.abs_err_wt_ml}</td><td>${r.gt_tc_ml}</td><td>${r.pred_tc_ml}</td><td>${r.gt_et_ml}</td><td>${r.pred_et_ml}</td></tr>`).join('');
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    const ss = surv.summary || {}, clf = ss.classification_cv || {}, reg = ss.regression_cv || {};
+
+    document.getElementById('surv-kpis').innerHTML =
+
+      makeKpi('Cohort Size', ss.n_cases || 235, `${ss.n_features || 63} Radiomic Features`, '', 100, 'users') +
+
+      makeKpi('3-Class Accuracy', ((clf.LogReg?.accuracy || 0) * 100).toFixed(1) + '%', `Macro F1: ${(clf.LogReg?.macro_f1 || 0).toFixed(3)}`, 'emerald', (clf.LogReg?.accuracy || 0) * 100, 'target') +
+
+      makeKpi('RF Days MAE', (reg.RandomForest?.mae_days || 0).toFixed(1) + ' d', `Spearman: ${(reg.RandomForest?.spearman_r || 0).toFixed(3)}`, 'purple', null, 'activity');
+
+    if (surv.plot) document.getElementById('surv-plot').src = surv.plot;
+
+
+
+    let topFeats = ss.top_features || [];
+
+    if (!Array.isArray(topFeats) && typeof topFeats === 'object') {
+
+      topFeats = Object.entries(topFeats);
+
+    }
+
+    document.getElementById('surv-features').innerHTML = topFeats.slice(0, 12).map(item => {
+
+      const name = Array.isArray(item) ? item[0] : (item.feature || item.name || '');
+
+      const imp = Number(Array.isArray(item) ? item[1] : (item.importance || 0));
+
+      return `<div class="bar-row"><div class="bar-lbl"><span>${name}</span><span style="color:var(--cyan);">${(imp * 100).toFixed(2)}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, imp * 900)}%; background:linear-gradient(90deg,var(--cyan),var(--purple));"></div></div></div>`;
+
+    }).join('');
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    document.getElementById('eda-gallery').innerHTML = (eda.images || []).map(im => `<div class="img-card" onclick="openLightbox('${im.url}')"><img src="${im.url}" /><div class="cap">${im.name}</div></div>`).join('');
+
+  } catch (e) { console.error(e); }
+
+
+
+  try {
+
+    const v125s = val125.summary || {};
+
+    document.getElementById('val125-kpis').innerHTML =
+
+      makeKpi('Processed Cases', v125s.n_processed || 0, 'Unlabeled BraTS Validation', '', 100, 'users') +
+
+      makeKpi('Mean WT Vol', (v125s.mean_wt_ml || 0) + ' mL', 'Whole Tumor', 'emerald', null, 'cube') +
+
+      makeKpi('Mean TC Vol', (v125s.mean_tc_ml || 0) + ' mL', 'Tumor Core', 'purple', null, 'activity') +
+
+      makeKpi('Mean ET Vol', (v125s.mean_et_ml || 0) + ' mL', 'Enhancing Tumor', 'amber', null, 'target');
+
+    renderVal125Table();
+
+    document.getElementById('val125-gallery').innerHTML = (val125.figures || []).map(u => `<div class="img-card" onclick="openLightbox('${u}')"><img src="${u}" /><div class="cap">${u.split('/').pop()}</div></div>`).join('');
+
+  } catch (e) { console.error(e); }
+
+
+
+  renderSlide();
+
+}
+
+
+
+function dicePill(v) {
+
+  const n = Number(v || 0);
+
+  const cls = n >= 0.90 ? 'mp-emerald' : (n >= 0.78 ? 'mp-cyan' : 'mp-amber');
+
+  const col = n >= 0.90 ? '#10b981' : (n >= 0.78 ? '#00f5ff' : '#f59e0b');
+
+  return `<div><span class="metric-pill ${cls}">${n.toFixed(4)}</span><div class="mini-tbl-bar"><span style="width:${Math.min(100, n * 100)}%; background:${col};"></span></div></div>`;
+
+}
+
+function renderEvalTable() {
+
+  const q = document.getElementById('eval-search').value.toLowerCase();
+
+  const g = document.getElementById('eval-grade').value;
+
+  document.getElementById('eval-tbody').innerHTML = (STORE.eval.rows || []).filter(r => (!q || r.id.toLowerCase().includes(q)) && (g === 'ALL' || r.grade === g)).map(r => `
+
+    <tr>
+
+      <td style="font-weight:700; color:#f8fafc;">${r.id}</td>
+
+      <td><span class="metric-pill ${r.grade === 'HGG' ? 'mp-rose' : 'mp-purple'}">${r.grade}</span></td>
+
+      <td>${dicePill(r.dice_wt)}</td>
+
+      <td>${dicePill(r.dice_tc)}</td>
+
+      <td>${dicePill(r.dice_et)}</td>
+
+      <td style="color:#7df9ff;">${Number(r.hd95_wt || 0).toFixed(2)} mm</td>
+
+      <td style="color:#d8b4fe;">${Number(r.hd95_tc || 0).toFixed(2)} mm</td>
+
+      <td style="color:#fcd34d;">${Number(r.hd95_et || 0).toFixed(2)} mm</td>
+
+    </tr>`).join('');
+
+}
+
+
+
+function renderVal125Table() {
+
+  const q = document.getElementById('val125-search').value.toLowerCase();
+
+  document.getElementById('val125-tbody').innerHTML = (STORE.val125.rows || []).filter(r => !q || r.id.toLowerCase().includes(q)).map(r => `
+
+    <tr>
+
+      <td style="font-weight:700; color:#f8fafc;">${r.id}</td>
+
+      <td><span class="metric-pill mp-cyan">${Number(r.wt_ml || 0).toFixed(1)} mL</span></td>
+
+      <td><span class="metric-pill mp-purple">${Number(r.tc_ml || 0).toFixed(1)} mL</span></td>
+
+      <td><span class="metric-pill mp-amber">${Number(r.et_ml || 0).toFixed(1)} mL</span></td>
+
+      <td style="color:#6ee7b7;">${Number(r.ed_ml || 0).toFixed(1)} mL</td>
+
+      <td style="color:#fda4af;">${Number(r.ncr_ml || 0).toFixed(1)} mL</td>
+
+      <td><span class="metric-pill mp-emerald">${Number(r.et_to_wt || 0).toFixed(3)}</span></td>
+
+      <td style="color:#94a3b8;">${r.time_sec}s</td>
+
+    </tr>`).join('');
+
+}
+
+
+
+async function showPredictionResult(data) {
+
+  CURRENT_PATIENT_ID = data.patient_id;
+
+  document.getElementById('live-results').style.display = 'block';
+
+  document.getElementById('live-time-badge').textContent = `${data.inference_time_sec}s on GPU`;
+
+  document.getElementById('live-summary-png').src = data.summary_png_url + '?t=' + Date.now();
+
+  const v = data.volumes_ml || {}, mx = Math.max(v.wt_ml || 1, 1);
+
+  document.getElementById('live-vol-bars').innerHTML = [
+
+    { lbl: 'Whole Tumor (WT)', val: v.wt_ml, col: '#00F0FF' },
+
+    { lbl: 'Tumor Core (TC)', val: v.tc_ml, col: '#A855F7' },
+
+    { lbl: 'Enhancing Tumor (ET)', val: v.et_ml, col: '#FF8A00' },
+
+    { lbl: 'Edema (ED)', val: v.ed_ml, col: '#00F5A0' }
+
+  ].map(b => `<div class="bar-row"><div class="bar-lbl"><span>${b.lbl}</span><span style="color:${b.col}; font-weight:700;">${b.val} mL</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (b.val / mx) * 100)}%; background:${b.col};"></div></div></div>`).join('');
+
+  document.getElementById('live-downloads').innerHTML =
+
+    `<a class="btn" href="${data.mask_download_url}" download>Download 3D Mask (.nii.gz)</a>` +
+
+    `<a class="btn btn-emerald" href="${data.report_txt_url}" download>Download Clinical Report (.txt)</a>`;
+
+  drawDonut('liveDonut', [{ lbl: 'Edema', val: v.ed_ml || 0, col: '#00F5A0' }, { lbl: 'NCR/NET', val: v.ncr_ml || 0, col: '#FF2E93' }, { lbl: 'Enhancing', val: v.et_ml || 0, col: '#FF8A00' }], `${v.wt_ml || 0} mL`);
+
+  if (data.peaks && data.peaks.z) { const sl = document.getElementById('slice-slider'); if (sl) sl.value = data.peaks.z; }
+
+  updateSlice();
+
+  startPatientRadar(data);
+
+  renderClinicalProtocol(data);
+
+  loadPatientGallery(CURRENT_PATIENT_ID);
+
+  const p3 = await fetchJsonSafe(`/api/patient-3d/${CURRENT_PATIENT_ID}`, { points: [] });
+
+  PATIENT_3D_PTS = p3.points || [];
+
+}
+
+
+
+function updateSlice() {
+
+  if (!CURRENT_PATIENT_ID) return;
+
+  const z = document.getElementById('slice-slider').value, mod = document.getElementById('slice-mod').value, msk = document.getElementById('slice-mask').checked ? 1 : 0;
+
+  document.getElementById('slice-label').textContent = `Slice z=${z}`;
+
+  const planeEl = document.getElementById('slice-plane'); const plane = planeEl ? planeEl.value : 'axial'; const hmEl = document.getElementById('slice-heatmap'); const hm = (hmEl && hmEl.checked) ? 1 : 0; document.getElementById('slice-img').src = `/api/slice/${CURRENT_PATIENT_ID}/${z}?mod=${mod}&plane=${plane}&mask=${msk}&heatmap=${hm}`;
+
+}
+
+
+
+function toggleCine() {
+
+  const btn = document.getElementById('btn-cine');
+
+  if (CINE_TIMER) { clearInterval(CINE_TIMER); CINE_TIMER = null; btn.textContent = 'Play Cine-Loop'; return; }
+
+  btn.textContent = 'Stop Cine-Loop';
+
+  CINE_TIMER = setInterval(() => {
+
+    const sl = document.getElementById('slice-slider');
+
+    sl.value = (Number(sl.value) + 2) % 155;
+
+    updateSlice();
+
+  }, 150);
+
+}
+
+
+
+async function runSamplePrediction() {
+
+  const pid = document.getElementById('patient-select').value, tta = document.getElementById('sample-tta').checked, st = document.getElementById('live-status');
+
+  if (!pid) { st.textContent = 'Please select a patient ID first (or upload 4 NIfTI files on the right).'; return; }
+
+  st.textContent = `Running 3D Attention U-Net on ${pid} (TTA=${tta})...`;
+
+  document.getElementById('btn-run-sample').disabled = true;
+
+  try {
+
+    const res = await fetch('/api/predict-sample', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ patient_id: pid, use_tta: tta }) });
+
+    const txt = await res.text();
+
+    let data;
+
+    try { data = JSON.parse(txt); } catch (e) { throw new Error(txt.slice(0, 160)); }
+
+    if (data.error) throw new Error(data.error);
+
+    st.textContent = `Diagnosis complete for ${pid} in ${data.inference_time_sec}s.`;
+
+    await showPredictionResult(data);
+
+  } catch (e) { st.textContent = 'Error: ' + e.message; }
+
+  document.getElementById('btn-run-sample').disabled = false;
+
+}
+
+
+
+async function runUploadPrediction() {
+
+  const fd = new FormData();
+
+  fd.append('patient_id', document.getElementById('custom-pid').value || 'Custom_Patient');
+
+  fd.append('use_tta', 'true');
+
+  for (const k of ['flair', 't1', 't1ce', 't2']) {
+
+    const f = document.getElementById('up-' + k).files[0];
+
+    if (!f) { alert('Please select all 4 MRI files (FLAIR, T1, T1ce, T2).'); return; }
+
+    fd.append(k, f);
+
+  }
+
+  const st = document.getElementById('live-status');
+
+  st.textContent = 'Uploading 4 MRI volumes and running 3D segmentation...';
+
+  document.getElementById('btn-run-upload').disabled = true;
+
+  try {
+
+    const res = await fetch('/api/predict-upload', { method: 'POST', body: fd });
+
+    const txt = await res.text();
+
+    let data;
+
+    try { data = JSON.parse(txt); } catch (e) { throw new Error(txt.slice(0, 160)); }
+
+    if (data.error) throw new Error(data.error);
+
+    st.textContent = `Diagnosis complete for ${data.patient_id} in ${data.inference_time_sec}s.`;
+
+    await showPredictionResult(data);
+
+  } catch (e) { st.textContent = 'Error: ' + e.message; }
+
+  document.getElementById('btn-run-upload').disabled = false;
+
+}
+
+
+
+
+
+function filterPatientSelect() {
+
+  const q = (document.getElementById('patient-search')?.value || '').toLowerCase().trim();
+
+  const sel = document.getElementById('patient-select');
+
+  if (!sel) return;
+
+  let firstMatch = null;
+
+  let visibleCount = 0;
+
+  Array.from(sel.options).forEach(opt => {
+
+    const match = !q || opt.value.toLowerCase().includes(q) || opt.textContent.toLowerCase().includes(q);
+
+    opt.hidden = !match;
+
+    opt.style.display = match ? '' : 'none';
+
+    if (match) {
+
+      visibleCount++;
+
+      if (!firstMatch) firstMatch = opt;
+
+    }
+
+  });
+
+  if (firstMatch && (!sel.value || sel.options[sel.selectedIndex]?.hidden)) {
+
+    sel.value = firstMatch.value;
+
+  }
+
+  const tag = document.getElementById('patient-count-tag');
+
+  if (tag) tag.textContent = q ? `${visibleCount} Matches` : `${sel.options.length} Cases`;
+
+}
+
+
+
+function renderClinicalProtocol(data) {
+
+  const box = document.getElementById('clinical-protocol-box');
+
+  const tag = document.getElementById('live-telemetry-tag');
+
+  if (!box) return;
+
+  const cp = data.clinical_protocol;
+
+  if (!cp) { box.innerHTML = ''; return; }
+
+  if (tag) {
+
+    const ms = data.inference_ms ? `${data.inference_ms} ms` : `${data.inference_time_sec}s`;
+
+    const vram = data.gpu_peak_mb ? ` · Peak VRAM ${data.gpu_peak_mb} MB` : '';
+
+    tag.textContent = `Latency ${ms}${vram}`;
+
+  }
+
+  const txIcons = [
+
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f5ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>',
+
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.5 20.5L19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>',
+
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
+
+  ];
+
+  box.innerHTML = `
+
+    <div class="proto-banner">
+
+      <div>
+
+        <div style="font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px;">AI Pathological Phenotype Assessment</div>
+
+        <div style="font-size:16px; font-weight:800; color:#f8fafc; margin-top:3px;">${cp.phenotype || ''}</div>
+
+      </div>
+
+      <span class="proto-badge ${cp.severity_color || 'cyan'}">${cp.risk_tier || ''}</span>
+
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px;">
+
+      <div class="bar-row"><div class="bar-lbl"><span>Active Enhancing (ET/WT)</span><span style="color:#f59e0b;">${cp.et_ratio_pct || 0}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cp.et_ratio_pct || 0)}%; background:#f59e0b;"></div></div></div>
+
+      <div class="bar-row"><div class="bar-lbl"><span>Tumor Core (TC/WT)</span><span style="color:#a855f7;">${cp.tc_ratio_pct || 0}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cp.tc_ratio_pct || 0)}%; background:#a855f7;"></div></div></div>
+
+      <div class="bar-row"><div class="bar-lbl"><span>Peritumoral Edema (ED/WT)</span><span style="color:#10b981;">${cp.ed_ratio_pct || 0}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, cp.ed_ratio_pct || 0)}%; background:#10b981;"></div></div></div>
+
+    </div>
+
+    <div class="tx-grid">
+
+      ${(cp.cards || []).map((c, idx) => `
+
+        <div class="tx-card">
+
+          <div class="tx-head">
+
+            <div class="tx-title">${txIcons[idx % txIcons.length]} ${c.title}</div>
+
+            <span class="proto-badge ${c.color || 'cyan'}" style="font-size:10px; padding:3px 9px;">${c.badge}</span>
+
+          </div>
+
+          <p>${c.text}</p>
+
+        </div>
+
+      `).join('')}
+
+    </div>
+
+  `;
+
+}
+
+
+
+let RADAR_RAF = null;
+
+function startPatientRadar(data) {
+
+  const cvs = document.getElementById('patientRadarCanvas');
+
+  if (!cvs) return;
+
+  if (RADAR_RAF) cancelAnimationFrame(RADAR_RAF);
+
+  const ctx = cvs.getContext('2d');
+
+  const v = data.volumes_ml || {};
+
+  const wt = Math.min(1, Number(v.wt_ml || 0) / 140);
+
+  const tc = Math.min(1, Number(v.tc_ml || 0) / 80);
+
+  const et = Math.min(1, Number(v.et_ml || 0) / 45);
+
+  const ed = Math.min(1, Number(v.ed_ml || 0) / 100);
+
+  const burden = Math.min(1, (wt * 0.4 + tc * 0.3 + et * 0.3));
+
+  const axes = [
+
+    { lbl: 'WT Vol', val: Math.max(0.12, wt), col: '#00F5FF' },
+
+    { lbl: 'TC Core', val: Math.max(0.12, tc), col: '#A855F7' },
+
+    { lbl: 'ET Ring', val: Math.max(0.12, et), col: '#F59E0B' },
+
+    { lbl: 'Edema', val: Math.max(0.12, ed), col: '#10B981' },
+
+    { lbl: 'Burden', val: Math.max(0.12, burden), col: '#F43F5E' }
+
+  ];
+
+  let sweep = 0;
+
+  function draw() {
+
+    const w = cvs.width = cvs.clientWidth || 300;
+
+    const h = cvs.height = cvs.clientHeight || 240;
+
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.36;
+
+    ctx.clearRect(0, 0, w, h);
+
+
+
+    for (let r = 1; r <= 4; r++) {
+
+      ctx.beginPath();
+
+      for (let i = 0; i < axes.length; i++) {
+
+        const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+
+        const px = cx + Math.cos(a) * (R * r / 4);
+
+        const py = cy + Math.sin(a) * (R * r / 4);
+
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+
+      }
+
+      ctx.closePath();
+
+      ctx.strokeStyle = 'rgba(0, 245, 255, 0.16)';
+
+      ctx.stroke();
+
+    }
+
+
+
+    axes.forEach((ax, i) => {
+
+      const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+
+      ctx.beginPath();
+
+      ctx.moveTo(cx, cy);
+
+      ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.22)';
+
+      ctx.stroke();
+
+      ctx.fillStyle = ax.col;
+
+      ctx.font = 'bold 11px Inter, sans-serif';
+
+      ctx.textAlign = 'center';
+
+      ctx.fillText(ax.lbl, cx + Math.cos(a) * (R + 18), cy + Math.sin(a) * (R + 15) + 3);
+
+    });
+
+
+
+    const pulse = 0.94 + 0.06 * Math.sin(sweep * 2);
+
+    ctx.beginPath();
+
+    axes.forEach((ax, i) => {
+
+      const a = (Math.PI * 2 * i) / axes.length - Math.PI / 2;
+
+      const px = cx + Math.cos(a) * R * ax.val * pulse;
+
+      const py = cy + Math.sin(a) * R * ax.val * pulse;
+
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+
+    });
+
+    ctx.closePath();
+
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, R);
+
+    grad.addColorStop(0, 'rgba(0, 245, 255, 0.45)');
+
+    grad.addColorStop(1, 'rgba(168, 85, 247, 0.25)');
+
+    ctx.fillStyle = grad;
+
+    ctx.fill();
+
+    ctx.strokeStyle = '#00F5FF';
+
+    ctx.lineWidth = 2;
+
+    ctx.stroke();
+
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(cx, cy);
+
+    ctx.arc(cx, cy, R, sweep, sweep + 0.45);
+
+    ctx.closePath();
+
+    ctx.fillStyle = 'rgba(0, 245, 255, 0.14)';
+
+    ctx.fill();
+
+
+
+    sweep += 0.025;
+
+    RADAR_RAF = requestAnimationFrame(draw);
+
+  }
+
+  draw();
+
+}
+
+
+
+async function loadPatientGallery(patientId) {
+
+  const grid = document.getElementById('patient-gallery-grid');
+
+  const mWrap = document.getElementById('patientMarqueeWrap');
+
+  const mTrack = document.getElementById('patientMarqueeTrack');
+
+  if (!grid || !patientId) return;
+
+  try {
+
+    const res = await fetchJsonSafe(`/api/patient-gallery/${patientId}`, { panels: [] });
+
+    const panels = res.panels || [];
+
+    const ts = Date.now();
+
+    grid.innerHTML = panels.map(p => `
+
+      <div class="img-card" onclick="openLightbox('${p.url}&t=${ts}', '${p.title.replace(/'/g, '')}')">
+
+        ${p.cat ? `<span class="scan-cat-badge">${p.cat}</span>` : ''}
+
+        <img src="${p.url}&t=${ts}" alt="${p.title}" loading="lazy" />
+
+        <div class="cap">${p.title}</div>
+
+      </div>
+
+    `).join('');
+
+
+
+    if (mWrap && mTrack && panels.length > 0) {
+
+      mWrap.style.display = 'block';
+
+      const doubled = [...panels, ...panels];
+
+      mTrack.innerHTML = doubled.map(p => `
+
+        <div class="marquee-item" onclick="openLightbox('${p.url}&t=${ts}', '${p.title.replace(/'/g, '')}')">
+
+          <img src="${p.url}&t=${ts}" alt="${p.title}" loading="lazy" />
+
+          <span class="marquee-cat">${p.cat || 'MRI'}</span>
+
+          <div class="marquee-cap">${p.title}</div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+  } catch (e) { console.warn('gallery error', e); }
+
+}
+
+
+
+
+
+function toggleMobileMenu(forceState) {
+
+  const sb = document.querySelector('.sidebar');
+
+  const bd = document.getElementById('mobileBackdrop');
+
+  if (!sb || !bd) return;
+
+  const open = typeof forceState === 'boolean' ? forceState : !sb.classList.contains('mobile-open');
+
+  sb.classList.toggle('mobile-open', open);
+
+  bd.classList.toggle('open', open);
+
+}
+
+
+
+function mobileNav(tabId, mobBtn) {
+
+  const deskBtn = document.querySelector(`.sidebar .nav-btn[data-tab="${tabId}"]`);
+
+  switchTab(tabId, deskBtn);
+
+  document.querySelectorAll('.mob-tab-btn').forEach(b => b.classList.remove('active'));
+
+  if (mobBtn) mobBtn.classList.add('active');
+
+}
+
+
+
+(function hookMobileDrawerClose() {
+
+  document.querySelectorAll('.sidebar .nav-btn').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      toggleMobileMenu(false);
+
+      const t = btn.getAttribute('data-tab');
+
+      document.querySelectorAll('.mob-tab-btn').forEach(mb => {
+
+        mb.classList.toggle('active', mb.getAttribute('data-tab') === t);
+
+      });
+
+    });
+
+  });
+
+})();
+
+
+
+
+
+(function startSectionVisualCanvases() {
+
+  let ph = 0;
+
+  function animSections() {
+
+    ph += 0.03;
+
+
+
+    const vc = document.getElementById('volLiveCanvas');
+
+    if (vc && vc.offsetParent !== null) {
+
+      const ctx = vc.getContext('2d');
+
+      const w = vc.width = vc.clientWidth || 600;
+
+      const h = vc.height = vc.clientHeight || 220;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = 28;
+
+      ctx.strokeStyle = 'rgba(0,245,255,0.18)';
+
+      ctx.setLineDash([5, 5]);
+
+      ctx.beginPath(); ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, pad); ctx.stroke();
+
+      ctx.setLineDash([]);
+
+      const rows = (STORE.vol && STORE.vol.rows) ? STORE.vol.rows.slice(0, 45) : [];
+
+      rows.forEach((r, i) => {
+
+        const gt = Number(r.gt_wt_ml || 0);
+
+        const pr = Number(r.pred_wt_ml || 0);
+
+        const x = pad + Math.min(1, gt / 260) * (w - 2 * pad);
+
+        const y = (h - pad) - Math.min(1, pr / 260) * (h - 2 * pad);
+
+        const rad = 3.5 + 1.4 * Math.sin(ph + i * 0.4);
+
+        ctx.beginPath();
+
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(0,245,255,0.78)' : 'rgba(168,85,247,0.78)';
+
+        ctx.fill();
+
+      });
+
+    }
+
+
+
+    const sc = document.getElementById('survLiveCanvas');
+
+    if (sc && sc.offsetParent !== null) {
+
+      const ctx = sc.getContext('2d');
+
+      const w = sc.width = sc.clientWidth || 600;
+
+      const h = sc.height = sc.clientHeight || 220;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const curves = [
+
+        { col: '#10b981', lbl: 'Long-Term (>15m)', yEnd: 0.25 },
+
+        { col: '#00f5ff', lbl: 'Mid-Term (10-15m)', yEnd: 0.55 },
+
+        { col: '#f43f5e', lbl: 'Short-Term (<10m)', yEnd: 0.85 }
+
+      ];
+
+      curves.forEach((c, ci) => {
+
+        ctx.beginPath();
+
+        const steps = 18;
+
+        let prevY = 24;
+
+        for (let i = 0; i <= steps; i++) {
+
+          const t = i / steps;
+
+          const x = 30 + t * (w - 60);
+
+          const drop = Math.pow(t, 1.25 + ci * 0.35) * c.yEnd;
+
+          const wave = 0.015 * Math.sin(ph * 1.5 + i + ci);
+
+          const y = 24 + (drop + wave) * (h - 52);
+
+          if (i === 0) ctx.moveTo(x, 24);
+
+          else { ctx.lineTo(x, prevY); ctx.lineTo(x, y); }
+
+          prevY = y;
+
+        }
+
+        ctx.strokeStyle = c.col;
+
+        ctx.lineWidth = 2.5;
+
+        ctx.stroke();
+
+        ctx.fillStyle = c.col;
+
+        ctx.font = 'bold 11px Inter, sans-serif';
+
+        ctx.fillText(c.lbl, w - 140, 26 + ci * 18);
+
+      });
+
+    }
+
+
+
+    const v125 = document.getElementById('val125LiveCanvas');
+
+    if (v125 && v125.offsetParent !== null) {
+
+      const ctx = v125.getContext('2d');
+
+      const w = v125.width = v125.clientWidth || 600;
+
+      const h = v125.height = v125.clientHeight || 220;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const rows = (STORE.val125 && STORE.val125.rows) ? STORE.val125.rows.slice(0, 60) : [];
+
+      const bw = Math.max(3, (w - 40) / Math.max(1, rows.length) - 2);
+
+      rows.forEach((r, i) => {
+
+        const wt = Math.min(1, Number(r.wt_ml || 0) / 220);
+
+        const bh = wt * (h - 40) * (0.92 + 0.08 * Math.sin(ph + i * 0.25));
+
+        const x = 20 + i * (bw + 2);
+
+        const y = h - 20 - bh;
+
+        const g = ctx.createLinearGradient(0, y, 0, h - 20);
+
+        g.addColorStop(0, '#00f5ff');
+
+        g.addColorStop(0.5, '#a855f7');
+
+        g.addColorStop(1, '#f43f5e');
+
+        ctx.fillStyle = g;
+
+        ctx.fillRect(x, y, bw, bh);
+
+      });
+
+    }
+
+
+
+    requestAnimationFrame(animSections);
+
+  }
+
+  animSections();
+
+})();
+
+
+
+initDashboard();
+
+
+
+function openLightbox(src, cap) {
+
+  const lb = document.getElementById('imgLightbox');
+
+  if (!lb || !src) return;
+
+  document.getElementById('lbImg').src = src;
+
+  document.getElementById('lbCaption').textContent = cap || 'NeuroVision AI Figure';
+
+  lb.classList.add('open');
+
+}
+
+function closeLightbox() {
+
+  const lb = document.getElementById('imgLightbox');
+
+  if (lb) lb.classList.remove('open');
+
+}
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+
+
+document.addEventListener('click', (e) => {
+
+  const img = e.target.closest('.img-card img, .pres-gallery img, .slice-frame img');
+
+  if (img && img.src) {
+
+    openLightbox(img.src, img.alt || 'NeuroVision AI Visual');
+
+  }
+
+});
+
+
+
+(function initV5MouseAndVisuals() {
+
+  const orb = document.getElementById('auroraOrb');
+
+  let ox = window.innerWidth * 0.5, oy = window.innerHeight * 0.4;
+
+  let tx = ox, ty = oy;
+
+  window.addEventListener('mousemove', (e) => {
+
+    tx = e.clientX;
+
+    ty = e.clientY;
+
+    const nx = (e.clientX / window.innerWidth - 0.5) * 26;
+
+    const ny = (e.clientY / window.innerHeight - 0.5) * 26;
+
+    document.querySelectorAll('.ambient-float-img').forEach((el, idx) => {
+
+      const depth = (idx % 3 + 1) * 0.55;
+
+      el.style.marginLeft = (nx * depth).toFixed(1) + 'px';
+
+      el.style.marginTop = (ny * depth).toFixed(1) + 'px';
+
+    });
+
+  });
+
+  function animOrb() {
+
+    ox += (tx - ox) * 0.14;
+
+    oy += (ty - oy) * 0.14;
+
+    if (orb) {
+
+      orb.style.left = ox + 'px';
+
+      orb.style.top = oy + 'px';
+
+    }
+
+    requestAnimationFrame(animOrb);
+
+  }
+
+  animOrb();
+
+
+
+  document.querySelectorAll('.btn, .nav-btn, .pill').forEach((el) => {
+
+    el.addEventListener('mousemove', (e) => {
+
+      const r = el.getBoundingClientRect();
+
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+
+      el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+
+    });
+
+    el.addEventListener('mouseleave', () => {
+
+      el.style.transform = '';
+
+    });
+
+  });
+
+})();
+
+
+
+async function initV5GalleryAndTelemetry() {
+
+  try {
+
+    const assets = await fetchJsonSafe('/api/presentation-assets', {});
+
+    const gallery = assets.all_gallery || [];
+
+    const track = document.getElementById('marqueeTrack');
+
+    if (track && gallery.length > 0) {
+
+      const items = [...gallery, ...gallery];
+
+      track.innerHTML = items.map((g) => `
+
+        <div class="marquee-item" onclick="openLightbox('${g.url}', '${(g.title || '').replace(/'/g, '')}')">
+
+          <img src="${g.url}" alt="${g.title || ''}" loading="lazy" />
+
+          <span class="marquee-cat">${g.category || 'AI'}</span>
+
+          <div class="marquee-cap">${g.title || ''}</div>
+
+        </div>
+
+      `).join('');
+
+    }
+
+    const amb = document.getElementById('ambientImages');
+
+    if (amb && gallery.length > 0) {
+
+      const picks = gallery.slice(0, 6);
+
+      const coords = [
+
+        {top:'8%', left:'22%'}, {top:'14%', right:'6%'}, {top:'48%', left:'18%'},
+
+        {top:'62%', right:'8%'}, {top:'78%', left:'36%'}, {top:'32%', right:'22%'}
+
+      ];
+
+      amb.innerHTML = picks.map((g, i) => {
+
+        const c = coords[i % coords.length];
+
+        const pos = Object.entries(c).map(([k,v]) => `${k}:${v}`).join(';');
+
+        return `<img class="ambient-float-img" src="${g.url}" style="${pos}; animation-delay:${(i * -2.8).toFixed(1)}s;" alt="" />`;
+
+      }).join('');
+
+    }
+
+  } catch (e) { console.warn('v5 gallery error:', e); }
+
+
+
+  async function refreshTelemetry() {
+
+    try {
+
+      const t = await fetchJsonSafe('/api/system-telemetry', {});
+
+      const box = document.getElementById('telemetry-mini');
+
+      if (box && t && typeof t.uptime_sec !== 'undefined') {
+
+        box.innerHTML = `<span>Cache: <b>${t.cache_hits || 0}</b> hits · Figs: <b>${t.total_figures || 0}</b></span><span>Uptime: <b>${Math.round(t.uptime_sec)}s</b> · Patients: <b>${(t.validation_patients || 0) + (t.training_patients || 0)}</b></span>`;
+
+      }
+
+    } catch (e) {}
+
+  }
+
+  refreshTelemetry();
+
+  setInterval(refreshTelemetry, 8000);
+
+}
+
+initV5GalleryAndTelemetry();
+
+
+
+</script>
+
+<div class="cyber-hud-pill"><span class="live-dot"></span><span>NeuroVision AI v8.0 · RTX 2050 · 4-View TTA · 90.29% WT</span></div>
+
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+
+  <button class="mob-tab-btn active" data-tab="overview" onclick="mobileNav('overview', this)">
+
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+
+    Home
+
+  </button>
+
+  <button class="mob-tab-btn" data-tab="powerbi" onclick="mobileNav('powerbi', this)">
+
+    <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/></svg>
+
+    Power BI
+
+  </button>
+
+  <button class="mob-tab-btn" data-tab="live" onclick="mobileNav('live', this)">
+
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+
+    3D Scan
+
+  </button>
+
+  <button class="mob-tab-btn" data-tab="presentation" onclick="mobileNav('presentation', this)">
+
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+
+    Slides
+
+  </button>
+
+  <button class="mob-tab-btn" data-tab="eval" onclick="mobileNav('eval', this)">
+
+    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+
+    Eval
+
+  </button>
+
+</nav>
+
+</body>
+
+</html>
+

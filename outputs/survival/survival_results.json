@@ -1,0 +1,83 @@
+{
+  "n_patients": 235,
+  "n_features": 63,
+  "cv_folds": 5,
+  "classification": {
+    "RandomForest": {
+      "accuracy": 0.4979,
+      "macro_f1": 0.4341
+    },
+    "GradientBoosting": {
+      "accuracy": 0.4936,
+      "macro_f1": 0.4723
+    },
+    "LogisticRegression": {
+      "accuracy": 0.5277,
+      "macro_f1": 0.5014
+    }
+  },
+  "best_classifier": "LogisticRegression",
+  "regression": {
+    "RandomForest": {
+      "mae_days": 246.9,
+      "rmse_days": 331.41,
+      "spearman_r": 0.3957,
+      "pearson_r": 0.3633
+    },
+    "GradientBoosting": {
+      "mae_days": 256.62,
+      "rmse_days": 343.81,
+      "spearman_r": 0.326,
+      "pearson_r": 0.3367
+    },
+    "Ridge": {
+      "mae_days": 254.42,
+      "rmse_days": 329.31,
+      "spearman_r": 0.4424,
+      "pearson_r": 0.4235
+    }
+  },
+  "best_regressor": "RandomForest",
+  "top_features": [
+    {
+      "feature": "Age",
+      "importance": 0.0466
+    },
+    {
+      "feature": "dist_from_center_mm",
+      "importance": 0.0307
+    },
+    {
+      "feature": "bbox_fill",
+      "importance": 0.0275
+    },
+    {
+      "feature": "t2_et",
+      "importance": 0.0237
+    },
+    {
+      "feature": "t1ce_et_contrast",
+      "importance": 0.0228
+    },
+    {
+      "feature": "brain_ml",
+      "importance": 0.0227
+    },
+    {
+      "feature": "t2_ed",
+      "importance": 0.0221
+    },
+    {
+      "feature": "ncr_ml",
+      "importance": 0.0217
+    },
+    {
+      "feature": "flair_ed_contrast",
+      "importance": 0.0214
+    },
+    {
+      "feature": "t1ce_ncr",
+      "importance": 0.0211
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+id,grade,dice_wt,dice_tc,dice_et,hd95_wt,hd95_tc,hd95_et
+BraTS20_Training_002,Unknown,0.03384,0.01015,0.00579,95.885,118.727,115.849
+BraTS20_Training_006,Unknown,0.07374,0.03639,0.0236,95.875,116.902,115.399
+BraTS20_Training_007,Unknown,0.02288,0.00686,0.00657,109.841,112.911,114.556

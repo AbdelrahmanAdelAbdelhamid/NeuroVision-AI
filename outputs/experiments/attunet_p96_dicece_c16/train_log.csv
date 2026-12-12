@@ -1,0 +1,2 @@
+epoch,lr,train_loss,train_dice_wt,train_dice_tc,train_dice_et,train_dice_mean,val_loss,val_dice_wt,val_dice_tc,val_dice_et,val_dice_mean,epoch_time_sec
+1,0.0003,2.32364,0.13744,0.02612,0.00377,0.05578,2.29478,0.09134,0.04178,0.00487,0.046,1.72

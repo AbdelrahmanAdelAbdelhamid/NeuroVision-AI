@@ -1,0 +1,18 @@
+NeuroVision AI — Clinical Volumetry Report
+==========================================
+Patient ID       : BraTS20_Validation_005
+Model            : attention_unet (TTA=True)
+Original Shape   : (240, 240, 155)
+Voxel Spacing    : [1.0, 1.0, 1.0] mm
+Inference Time   : 11.26 s
+
+Tumor Sub-Region Volumes (mL):
+  - Whole Tumor (WT)     : 66.417 mL
+  - Tumor Core (TC)      : 2.802 mL
+  - Enhancing Tumor (ET) : 1.907 mL
+  - Peritumoral Edema    : 63.615 mL
+  - Necrotic Core (NCR)  : 0.895 mL
+
+Clinical Ratios:
+  - ET / WT : 0.0287
+  - TC / WT : 0.0422

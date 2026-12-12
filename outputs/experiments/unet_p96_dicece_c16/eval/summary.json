@@ -1,0 +1,106 @@
+{
+  "split": "test",
+  "checkpoint": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\outputs\\experiments\\unet_p96_dicece_c16\\checkpoints\\best.pt",
+  "model_config": {
+    "model_name": "unet",
+    "in_channels": 4,
+    "out_channels": 4,
+    "base_channels": 16,
+    "dropout": 0.1
+  },
+  "use_tta": false,
+  "overall": {
+    "count": 3,
+    "dice_wt": {
+      "mean": 0.0435,
+      "std": 0.0219,
+      "median": 0.0338
+    },
+    "dice_tc": {
+      "mean": 0.0178,
+      "std": 0.0132,
+      "median": 0.0101
+    },
+    "dice_et": {
+      "mean": 0.012,
+      "std": 0.0082,
+      "median": 0.0066
+    },
+    "hd95_wt": {
+      "mean": 100.5337,
+      "std": 6.5813,
+      "median": 95.885
+    },
+    "hd95_tc": {
+      "mean": 116.18,
+      "std": 2.4286,
+      "median": 116.902
+    },
+    "hd95_et": {
+      "mean": 115.268,
+      "std": 0.5359,
+      "median": 115.399
+    }
+  },
+  "by_grade": {
+    "Unknown": {
+      "count": 3,
+      "dice_wt": {
+        "mean": 0.0435,
+        "std": 0.0219,
+        "median": 0.0338
+      },
+      "dice_tc": {
+        "mean": 0.0178,
+        "std": 0.0132,
+        "median": 0.0101
+      },
+      "dice_et": {
+        "mean": 0.012,
+        "std": 0.0082,
+        "median": 0.0066
+      },
+      "hd95_wt": {
+        "mean": 100.5337,
+        "std": 6.5813,
+        "median": 95.885
+      },
+      "hd95_tc": {
+        "mean": 116.18,
+        "std": 2.4286,
+        "median": 116.902
+      },
+      "hd95_et": {
+        "mean": 115.268,
+        "std": 0.5359,
+        "median": 115.399
+      }
+    }
+  },
+  "worst_cases": [
+    {
+      "id": "BraTS20_Training_007",
+      "grade": "Unknown",
+      "mean_dice": 0.0121,
+      "dice_wt": 0.0229,
+      "dice_tc": 0.0069,
+      "dice_et": 0.0066
+    },
+    {
+      "id": "BraTS20_Training_002",
+      "grade": "Unknown",
+      "mean_dice": 0.0166,
+      "dice_wt": 0.0338,
+      "dice_tc": 0.0101,
+      "dice_et": 0.0058
+    },
+    {
+      "id": "BraTS20_Training_006",
+      "grade": "Unknown",
+      "mean_dice": 0.0446,
+      "dice_wt": 0.0737,
+      "dice_tc": 0.0364,
+      "dice_et": 0.0236
+    }
+  ]
+}

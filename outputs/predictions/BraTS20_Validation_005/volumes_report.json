@@ -1,0 +1,35 @@
+{
+  "patient_id": "BraTS20_Validation_005",
+  "input_dir": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\archive\\BraTS2020_ValidationData\\MICCAI_BraTS2020_ValidationData\\BraTS20_Validation_005",
+  "model": "attention_unet",
+  "orig_shape": [
+    240,
+    240,
+    155
+  ],
+  "voxel_spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "inference_time_sec": 11.26,
+  "use_tta": true,
+  "volumes_ml": {
+    "wt_ml": 66.417,
+    "tc_ml": 2.802,
+    "et_ml": 1.907,
+    "ed_ml": 63.615,
+    "ncr_ml": 0.895,
+    "voxel_vol_ml": 0.001
+  },
+  "ratios": {
+    "et_to_wt": 0.0287,
+    "tc_to_wt": 0.0422
+  },
+  "files": {
+    "mask_nifti": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\outputs\\predictions\\BraTS20_Validation_005\\pred_mask.nii.gz",
+    "summary_png": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\outputs\\predictions\\BraTS20_Validation_005\\summary_slices.png",
+    "report_json": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\outputs\\predictions\\BraTS20_Validation_005\\volumes_report.json",
+    "report_txt": "C:\\Users\\Techno Shield\\Desktop\\Depi_1\\outputs\\predictions\\BraTS20_Validation_005\\volumes_report.txt"
+  }
+}

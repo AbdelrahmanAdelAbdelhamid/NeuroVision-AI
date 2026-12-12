@@ -1,0 +1,38 @@
+[
+  {
+    "name": "unet_p96_dicece_c16",
+    "group": "Architecture",
+    "model_name": "unet",
+    "patch_size": 96,
+    "loss_name": "dice_ce",
+    "base_channels": 16,
+    "params_m": 1.191,
+    "best_val_dice": 0.0398,
+    "test_dice_wt": 0.0435,
+    "test_dice_tc": 0.0178,
+    "test_dice_et": 0.012,
+    "test_dice_mean": 0.0244,
+    "test_hd95_wt": 100.5337,
+    "test_hd95_tc": 116.18,
+    "test_hd95_et": 115.268,
+    "time_sec": 13.0
+  },
+  {
+    "name": "attunet_p96_dicece_c16",
+    "group": "Architecture",
+    "model_name": "attention_unet",
+    "patch_size": 96,
+    "loss_name": "dice_ce",
+    "base_channels": 16,
+    "params_m": 1.468,
+    "best_val_dice": 0.046,
+    "test_dice_wt": 0.0631,
+    "test_dice_tc": 0.0187,
+    "test_dice_et": 0.0004,
+    "test_dice_mean": 0.0274,
+    "test_hd95_wt": 100.7317,
+    "test_hd95_tc": 120.8323,
+    "test_hd95_et": 123.792,
+    "time_sec": 12.9
+  }
+]

@@ -1,0 +1,3 @@
+name,group,model_name,patch_size,loss_name,base_channels,params_m,best_val_dice,test_dice_wt,test_dice_tc,test_dice_et,test_dice_mean,test_hd95_wt,test_hd95_tc,test_hd95_et,time_sec
+unet_p96_dicece_c16,Architecture,unet,96,dice_ce,16,1.191,0.0398,0.0435,0.0178,0.012,0.0244,100.5337,116.18,115.268,13.0
+attunet_p96_dicece_c16,Architecture,attention_unet,96,dice_ce,16,1.468,0.046,0.0631,0.0187,0.0004,0.0274,100.7317,120.8323,123.792,12.9

@@ -1,0 +1,155 @@
+{
+  "split": "test",
+  "checkpoint": "/kaggle/working/outputs/checkpoints/best.pt",
+  "model_config": {
+    "model_name": "attention_unet",
+    "in_channels": 4,
+    "out_channels": 3,
+    "base_channels": 24,
+    "dropout": 0.1
+  },
+  "use_tta": true,
+  "overall": {
+    "count": 55,
+    "dice_wt": {
+      "mean": 0.9029,
+      "std": 0.1162,
+      "median": 0.9338
+    },
+    "dice_tc": {
+      "mean": 0.817,
+      "std": 0.2363,
+      "median": 0.9186
+    },
+    "dice_et": {
+      "mean": 0.7563,
+      "std": 0.2863,
+      "median": 0.882
+    },
+    "hd95_wt": {
+      "mean": 7.4501,
+      "std": 13.9271,
+      "median": 3.0
+    },
+    "hd95_tc": {
+      "mean": 8.2867,
+      "std": 15.296,
+      "median": 3.464
+    },
+    "hd95_et": {
+      "mean": 4.3257,
+      "std": 10.1657,
+      "median": 1.414
+    }
+  },
+  "by_grade": {
+    "HGG": {
+      "count": 44,
+      "dice_wt": {
+        "mean": 0.9104,
+        "std": 0.1195,
+        "median": 0.936
+      },
+      "dice_tc": {
+        "mean": 0.8621,
+        "std": 0.2108,
+        "median": 0.9334
+      },
+      "dice_et": {
+        "mean": 0.7881,
+        "std": 0.2591,
+        "median": 0.8861
+      },
+      "hd95_wt": {
+        "mean": 7.5575,
+        "std": 15.3687,
+        "median": 2.914
+      },
+      "hd95_tc": {
+        "mean": 7.7092,
+        "std": 16.6746,
+        "median": 2.236
+      },
+      "hd95_et": {
+        "mean": 3.3837,
+        "std": 8.2687,
+        "median": 1.414
+      }
+    },
+    "LGG": {
+      "count": 11,
+      "dice_wt": {
+        "mean": 0.8731,
+        "std": 0.0967,
+        "median": 0.9204
+      },
+      "dice_tc": {
+        "mean": 0.637,
+        "std": 0.2469,
+        "median": 0.6976
+      },
+      "dice_et": {
+        "mean": 0.6292,
+        "std": 0.348,
+        "median": 0.6962
+      },
+      "hd95_wt": {
+        "mean": 7.0207,
+        "std": 4.9798,
+        "median": 6.708
+      },
+      "hd95_tc": {
+        "mean": 10.5965,
+        "std": 7.1405,
+        "median": 7.0
+      },
+      "hd95_et": {
+        "mean": 8.6171,
+        "std": 15.4981,
+        "median": 4.123
+      }
+    }
+  },
+  "worst_cases": [
+    {
+      "id": "BraTS20_Training_087",
+      "grade": "HGG",
+      "mean_dice": 0.0571,
+      "dice_wt": 0.1693,
+      "dice_tc": 0.0021,
+      "dice_et": 0.0
+    },
+    {
+      "id": "BraTS20_Training_361",
+      "grade": "HGG",
+      "mean_dice": 0.3229,
+      "dice_wt": 0.9368,
+      "dice_tc": 0.032,
+      "dice_et": 0.0
+    },
+    {
+      "id": "BraTS20_Training_086",
+      "grade": "HGG",
+      "mean_dice": 0.4003,
+      "dice_wt": 0.7661,
+      "dice_tc": 0.4347,
+      "dice_et": 0.0
+    },
+    {
+      "id": "BraTS20_Training_325",
+      "grade": "LGG",
+      "mean_dice": 0.4462,
+      "dice_wt": 0.6409,
+      "dice_tc": 0.6976,
+      "dice_et": 0.0
+    },
+    {
+      "id": "BraTS20_Training_147",
+      "grade": "HGG",
+      "mean_dice": 0.5657,
+      "dice_wt": 0.9293,
+      "dice_tc": 0.6584,
+      "dice_et": 0.1094
+    }
+  ]
+}
