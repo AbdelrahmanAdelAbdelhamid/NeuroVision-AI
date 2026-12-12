@@ -113,7 +113,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 WEB_DIR = BASE_DIR / "web"
 
-OUT_DIR = Path(getattr(config, "OUT_DIR", BASE_DIR / "outputs"))
+OUT_DIR = BASE_DIR / "outputs" if (BASE_DIR / "outputs").exists() else Path(getattr(config, "OUT_DIR", BASE_DIR / "outputs"))
 
 if not OUT_DIR.is_absolute():
 
@@ -1592,12 +1592,14 @@ routes = [
 
     Route("/api/slice/{patient_id}/{z:int}", api_slice),
 
-    Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"),
+    
 
 ]
 
 
 
+if OUT_DIR.exists():
+    routes.append(Mount("/outputs", app=StaticFiles(directory=str(OUT_DIR)), name="outputs"))
 if WEB_DIR.exists():
 
     routes.append(Mount("/web", app=StaticFiles(directory=str(WEB_DIR)), name="web"))
