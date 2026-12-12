@@ -5808,11 +5808,11 @@ async function loadPatientGallery(patientId) {
 
     grid.innerHTML = panels.map(p => `
 
-      <div class="img-card" onclick="openLightbox('${p.url}&t=${ts}', '${p.title.replace(/'/g, '')}')">
+      <div class="img-card" onclick="openLightbox('${p.url}${p.url.includes("?") ? "&" : "?"}t=${ts}', '${p.title.replace(/'/g, '')}')">
 
         ${p.cat ? `<span class="scan-cat-badge">${p.cat}</span>` : ''}
 
-        <img src="${p.url}&t=${ts}" alt="${p.title}" loading="lazy" />
+        <img src="${p.url}${p.url.includes("?") ? "&" : "?"}t=${ts}" alt="${p.title}" loading="lazy" />
 
         <div class="cap">${p.title}</div>
 
@@ -5830,9 +5830,9 @@ async function loadPatientGallery(patientId) {
 
       mTrack.innerHTML = doubled.map(p => `
 
-        <div class="marquee-item" onclick="openLightbox('${p.url}&t=${ts}', '${p.title.replace(/'/g, '')}')">
+        <div class="marquee-item" onclick="openLightbox('${p.url}${p.url.includes("?") ? "&" : "?"}t=${ts}', '${p.title.replace(/'/g, '')}')">
 
-          <img src="${p.url}&t=${ts}" alt="${p.title}" loading="lazy" />
+          <img src="${p.url}${p.url.includes("?") ? "&" : "?"}t=${ts}" alt="${p.title}" loading="lazy" />
 
           <span class="marquee-cat">${p.cat || 'MRI'}</span>
 
