@@ -1618,7 +1618,7 @@ middleware = [
 
 
 
-app = Starlette(debug=False, routes=routes, middleware=middleware)
+app = Starlette(debug=True, routes=routes, middleware=middleware)
 
 
 
