@@ -562,7 +562,10 @@ async def homepage(request: Request) -> HTMLResponse:
 
         content = html.unescape(content)
 
-        index_file.write_text(content, encoding="utf-8")
+        try:
+            index_file.write_text(content, encoding="utf-8")
+        except OSError:
+            pass
 
     return HTMLResponse(content, headers={"Cache-Control": "no-cache"})
 
